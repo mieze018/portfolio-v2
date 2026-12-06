@@ -72,6 +72,34 @@ test('投稿が画面に入るとスクロールに合わせてぼかしが消�
   await expect.poll(blur).toBe(0)
 })
 
+for (const width of [390, 1200]) {
+  test(`スクロールに合わせてタイトルとナビの見え方が変わる（幅 ${width}px）`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+    const title = page.locator('.fade-outer-anim').first()
+    const nav = page.locator('.nav-scroll-anim').first()
+    const scrollTo = (top: number) =>
+      page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top)
+
+    await scrollTo(0)
+    await expect(title).toHaveCSS('opacity', '1')
+    // 画面高の 23% で完了するので、92px はアニメーションの中間地点。
+    await scrollTo(92)
+    await expect(title).toHaveCSS('opacity', '0.5')
+    await expect(nav).toHaveCSS(
+      'filter',
+      width >= 768 ? 'brightness(1.07) blur(0.5px)' : 'brightness(1.07)'
+    )
+    await scrollTo(200)
+    await expect(title).toHaveCSS('opacity', '0')
+    await expect(nav).toHaveCSS(
+      'filter',
+      width >= 768 ? 'brightness(1.14) blur(1px)' : 'brightness(1.14)'
+    )
+  })
+}
+
 test('画像モーダルが開閉し、URL とスクロール位置を保つ', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -97,6 +125,27 @@ test('画像モーダルが開閉し、URL とスクロール位置を保つ', a
   await expect(page).not.toHaveURL(/#closeup$/)
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(10)
   expect(errors).toEqual([])
+})
+
+test('ブラウザの「進む」で同じ作品の拡大表示が復元される', async ({ page }) => {
+  await page.goto('/about')
+  await page.getByTestId('nav-link-/').first().click()
+  const dialog = page.getByRole('dialog')
+  await page.locator('article button').first().click()
+  await expect(dialog).toBeVisible()
+  const image = await dialog.locator('img').evaluate((element: HTMLImageElement) => element.src)
+
+  await page.goBack()
+  await expect(page).toHaveURL(/\/about$/)
+  await expect(dialog).toBeHidden()
+  await expect(page.locator('article')).toHaveCount(0)
+  await page.goForward()
+  await expect(page.locator('article')).toBeVisible()
+  await expect(dialog.locator('img')).toHaveJSProperty('src', image)
+  await expect(page).toHaveURL(/\/#closeup$/)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(page).not.toHaveURL(/#closeup$/)
 })
 
 test('ページ遷移後のコンテンツ位置とブラウザバックが動作する', async ({ page }) => {
