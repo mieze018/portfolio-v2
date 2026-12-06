@@ -44,6 +44,34 @@ test('投稿の絞り込みと詳細へのリンクが動作する', async ({ pa
   )
 })
 
+test('投稿が画面に入るとスクロールに合わせてぼかしが消える', async ({ page }) => {
+  await page.goto('/')
+  const post = page.locator('article').first()
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+
+  const scrollPostIntoView = (visibleFraction: number) =>
+    post.evaluate((element, fraction) => {
+      const rect = element.getBoundingClientRect()
+      const entryDistance = Math.min(rect.height, innerHeight)
+      window.scrollTo({
+        top: scrollY + rect.top - innerHeight + entryDistance * fraction,
+        behavior: 'instant',
+      })
+    }, visibleFraction)
+
+  const blur = () =>
+    post.evaluate((element) => {
+      const match = getComputedStyle(element).filter.match(/blur\(([\d.]+)px\)/)
+      return match ? Number(match[1]) : 0
+    })
+
+  await scrollPostIntoView(0.05)
+  await expect.poll(blur).toBeGreaterThan(8)
+  await scrollPostIntoView(0.5)
+  await expect.poll(blur).toBe(0)
+})
+
 test('画像モーダルが開閉し、URL とスクロール位置を保つ', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
