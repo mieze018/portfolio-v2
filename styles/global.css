@@ -248,37 +248,39 @@
     }
   }
 
-  .fade-outer-anim {
-    animation: fade-outer linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 23vh;
-  }
-
-
-  /* Navのみ */
-
-    /* スクロール量に応じて brightness / blur を変更 */
   @keyframes nav-scroll-base {
     from { filter: brightness(1);}
     to { filter: brightness(1.14);}
   }
 
-  .nav-scroll-anim {
-    animation: nav-scroll-base linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 23vh;
-  }
-
-  /* md 以上のブレークポイントでのみ blur を付加するため @media クエリで animation-name を切り替える。 */
   @keyframes nav-scroll-md {
     from { filter: brightness(1);}
     to { filter: brightness(1.14) blur(1px);}
   }
 
-  @media (width >= 768px) {
-    /* Why: CSS @media クエリでは CSS 変数が使えないため、Tailwind のデフォルト md ブレークポイント値を直接指定する */
+  @supports (animation-timeline: scroll(root)) {
+    /* Why: 短縮形にするとビルド時に scroll(root) が組み込まれ、宣言が無効になる。 */
+    .fade-outer-anim,
     .nav-scroll-anim {
-      animation-name: nav-scroll-md;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 23vh;
+    }
+
+    .fade-outer-anim {
+      animation-name: fade-outer;
+    }
+
+    .nav-scroll-anim {
+      animation-name: nav-scroll-base;
+    }
+
+    /* Tailwind の md 幅からナビにもぼかしを加える。 */
+    @media (width >= 768px) {
+      .nav-scroll-anim {
+        animation-name: nav-scroll-md;
+      }
     }
   }
 
