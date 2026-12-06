@@ -59,7 +59,7 @@ describe('useModalControl', () => {
   })
 
   it('close() で photo が null になり、hash が空になる', () => {
-    store.set(modalPhotoState, testPhoto)
+    store.set(modalPhotoState, { pathname: '/', photo: testPhoto })
     mockUseHash.mockReturnValue(['closeup', mockSetHash])
 
     const { result } = renderHook(() => useModalControl(), {
@@ -75,7 +75,7 @@ describe('useModalControl', () => {
   })
 
   it('hash が closeup かつ photo がある場合のみ isOpen=true', () => {
-    store.set(modalPhotoState, testPhoto)
+    store.set(modalPhotoState, { pathname: '/', photo: testPhoto })
     mockUseHash.mockReturnValue(['closeup', mockSetHash])
 
     const { result } = renderHook(() => useModalControl(), {

@@ -35,7 +35,7 @@ export const Open: Story = {
   decorators: [
     (Story) => {
       const store = createStore()
-      store.set(modalPhotoState, testPhoto)
+      store.set(modalPhotoState, { pathname: '/', photo: testPhoto })
       return (
         <Provider store={store}>
           <Story />
@@ -57,9 +57,8 @@ export const OpenWithoutAlt: Story = {
     (Story) => {
       const store = createStore()
       store.set(modalPhotoState, {
-        src: '/fixture-artwork.svg',
-        width: 1200,
-        height: 800,
+        pathname: '/',
+        photo: { src: '/fixture-artwork.svg', width: 1200, height: 800 },
       })
       return (
         <Provider store={store}>
