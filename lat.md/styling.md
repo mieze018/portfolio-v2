@@ -38,8 +38,11 @@ className={cn('base-class', isActive && 'active-class')}
 
 競合するクラスをマージするときは `cn` を使う。`clsx` と `tailwind-merge` を組み合わせて条件付きクラスを安全に結合できる。
 
-## 投稿のスクロールアニメーション
+## スクロールアニメーション
 
 投稿のぼかしは `styles/global.css` の `.post-reveal-anim` で制御する。
 `animation-timeline: view()` を独立した宣言に保つため、名前・速度曲線・終了時の状態も
-個別のプロパティで指定する。静的ビルド後のスクロール時の見え方は Playwright で確認する。
+個別のプロパティで指定する。
+
+サイトタイトルとナビも同様に、`animation-timeline: scroll(root)` と各プロパティを個別に指定する。
+静的ビルドを使う Playwright テストで、スクロール途中のタイトルの不透明度と、PC 幅・スマホ幅でのナビのフィルターを確認する。

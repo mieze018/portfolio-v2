@@ -42,6 +42,7 @@ getStaticPaths で既存URLと投稿詳細を生成する。追加投稿はコ�
 [[components/Portfolio.tsx]] は共有 Jotai Provider を持つ React island。
 Astro ClientRouter が island を永続化し、遷移先の props を更新する。
 画像モーダル・React の遷移アニメーション・ナビゲーションを同じ状態で扱う。
+拡大する画像には選択元のパスも保存し、履歴を進めた際はそのページが描画されてからモーダルを開く。
 リンクは標準の a 要素。[[libs/optimizePostImages.ts]] が画像の表示サイズを決め、
 Astro の getImage でビルド時にWebPを生成し、ReactにはURLだけ渡す。
 一覧・詳細の img は静的配信の srcset、拡大モーダルは Tumblr の元画像を使う。
