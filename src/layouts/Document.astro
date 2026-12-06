@@ -14,7 +14,7 @@ const analyticsId = preview
     ''
 ---
 <!doctype html>
-<html lang="ja" class="antialiased">
+<html lang="ja" class="antialiased" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,10 +32,21 @@ const analyticsId = preview
     <meta name="msapplication-TileColor" content="#da532c" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="google-analytics-id" content={analyticsId} />
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
     {analyticsId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>}
     <script>
       import { initializeAnalytics } from '../../libs/gtag'
+      // Astro は swap 時に先頭へスクロールするが、本文の退出はその後に始まる。
+      // 通常のリンクでは退出中の表示位置を保ち、次の本文の配置は callback ref に任せる。
+      document.addEventListener('astro:before-swap', (event) => {
+        if (event.navigationType === 'traverse' || event.to.hash) return
+        const top = window.scrollY
+        document.addEventListener(
+          'astro:after-swap',
+          () => window.scrollTo({ top, behavior: 'instant' }),
+          { once: true, signal: event.signal },
+        )
+      })
       initializeAnalytics(document.querySelector<HTMLMetaElement>('meta[name="google-analytics-id"]')?.content || '')
     </script>
   </head>

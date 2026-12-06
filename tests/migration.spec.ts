@@ -116,6 +116,28 @@ test('ページ遷移後のコンテンツ位置とブラウザバックが動�
   await expect(page.getByText('Migration preview only.')).toBeVisible()
 })
 
+test('リンク遷移のフェードアウト中は表示位置を保つ', async ({ page }) => {
+  await page.goto('/about')
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+
+  const scroll = await page.evaluate(() => {
+    const before = window.scrollY
+    return new Promise<{ before: number; after: number }>((resolve) => {
+      document.addEventListener(
+        'astro:after-swap',
+        () => {
+          requestAnimationFrame(() => resolve({ before, after: window.scrollY }))
+        },
+        { once: true }
+      )
+      document.querySelector<HTMLAnchorElement>('a[href="/contact"]')?.click()
+    })
+  })
+  expect(Math.abs(scroll.after - scroll.before)).toBeLessThan(10)
+  await expect(page.getByText('Migration preview only.')).toBeVisible()
+})
+
 test('JavaScript が無効でも作品とナビゲーションを表示する', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()

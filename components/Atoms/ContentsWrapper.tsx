@@ -6,8 +6,8 @@ import { AnimatePresence, motion } from 'motion/react'
 
 const sunkShortAnimation = `
   @keyframes sunkShort {
-    0% { transform: translate(0, -0.5em); opacity: 0; }
-    100% { transform: translate(0, 0); opacity: 1; }
+    0% { transform: translate(0, -0.5em); }
+    100% { transform: translate(0, 0); }
   }
 `
 
@@ -32,11 +32,11 @@ export const ContentsWrapper = ({
   return (
     <>
       <style>{sunkShortAnimation}</style>
-      <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
+      <AnimatePresence initial={false} mode="wait" onExitComplete={onExitComplete}>
         <motion.section
           ref={attachRef}
           key={$key}
-          initial={false}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2, delay: initialDelay }}
