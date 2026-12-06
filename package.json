@@ -134,7 +134,8 @@
       "tmp": "0.2.4",
       "glob@^10.2.2": "10.5.0",
       "glob@^10.3.7": "10.5.0",
-      "webpack": "5.104.1"
+      "webpack": "5.104.1",
+      "ws@>=8.0.0 <8.23.0": "8.23.1"
     },
     "onlyBuiltDependencies": ["@swc/core", "cypress", "esbuild", "sharp"],
     "patchedDependencies": {
