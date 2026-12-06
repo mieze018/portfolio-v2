@@ -12,10 +12,10 @@ const meta: Meta<typeof Post> = {
 export default meta
 type Story = StoryObj<typeof Post>
 
-const testImage1 = 'https://picsum.photos/id/1/800/600'
-const testImage2 = 'https://picsum.photos/id/10/400/300'
-const testImage3 = 'https://picsum.photos/id/20/400/300'
-const testImage4 = 'https://picsum.photos/id/30/400/300'
+const testImage1 = './story-images/1-800x600.jpg'
+const testImage2 = './story-images/10-400x300.jpg'
+const testImage3 = './story-images/20-400x300.jpg'
+const testImage4 = './story-images/30-400x300.jpg'
 
 const mockPost: Tumblr.Post = {
   type: 'photo',

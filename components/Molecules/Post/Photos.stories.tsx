@@ -11,9 +11,9 @@ const meta: Meta<typeof Photos> = {
 export default meta
 type Story = StoryObj<typeof Photos>
 
-const testImage1 = 'https://picsum.photos/id/1/400/300'
-const testImage2 = 'https://picsum.photos/id/2/400/300'
-const testImage3 = 'https://picsum.photos/id/3/400/300'
+const testImage1 = './story-images/1-400x300.jpg'
+const testImage2 = './story-images/2-400x300.jpg'
+const testImage3 = './story-images/3-400x300.jpg'
 
 const mockPhotos: Tumblr.Photo[] = [
   {

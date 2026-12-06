@@ -17,8 +17,8 @@ export default meta
 type Story = StoryObj<typeof Posts>
 type StoryPlayContext = Parameters<NonNullable<Story['play']>>[0]
 
-// picsum.photosの固定画像URL（ビジュアルリグレッションテスト用）
-const testImage = (id: number) => `https://picsum.photos/id/${id}/400/300`
+// Chromatic でも同じ写真を撮影できるよう、Storybook に同梱した画像を使う。
+const testImage = (id: number) => `./story-images/${id}-400x300.jpg`
 
 const createMockPost = (id: number, tags: string[], imageCount: number): Tumblr.Post =>
   ({

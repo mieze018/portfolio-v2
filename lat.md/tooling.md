@@ -129,6 +129,8 @@ GitHub Actions で以下のワークフローを実行。Node 22.23.4 / pnpm 10.
 - CI `chromatic.yml` — Storybook の VRT。[[components/Portfolio.stories.tsx]] で主要ページを
   PC / モバイルの固定データで検証する。差分の承認は別途レビューし、自動承認しない。
 - fixture の About に実績データを含め、SSR / hydration の不整合も E2E で検証する。
+- 投稿の Storybook には Picsum のサンプル写真を同梱する。元画像の ID と寸法を
+  `.storybook/images/{id}-{幅}x{高さ}.jpg` に残し、撮影時は Storybook から配信する。
 - Cloudflare アカウントは PR の CI / VRT には不要。Workers への配信時に必要。
 
 Node は Astro 7 が要求する 22.23.4 以上へ更新した。Cloudflare Workers Static Assets のコマンドは

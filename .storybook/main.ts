@@ -23,6 +23,6 @@ const config: StorybookConfig = {
     }
     return config
   },
-  staticDirs: ['../public'],
+  staticDirs: ['../public', { from: './images', to: '/story-images' }],
 }
 export default config
