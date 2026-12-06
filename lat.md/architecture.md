@@ -47,7 +47,8 @@ Astro の getImage でビルド時にWebPを生成し、ReactにはURLだけ渡�
 一覧・詳細の img は静的配信の srcset、拡大モーダルは Tumblr の元画像を使う。
 GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes を使う。
 コンテンツの DOM 参照は [[libs/hooks/useContentsWrapperRef.ts]] の callback ref で更新する。
-AnimatePresence の exit 中に遷移先 DOM が未接続でも、接続後にスクロール対象を登録する。
+通常のリンク遷移では、Astro の DOM 交換中も退出元のスクロール位置を保つ。
+本文は Motion で順にフェードアウト・インし、遷移先の DOM が接続されたらその位置へスクロールする。
 
 fixtures モードだけ [[libs/test/fixtureContent.ts]] を使う。本番でAPIが失敗したときは
 ビルドを止め、テストデータを自動で代用しない。セットアップは [[tooling]] を参照。
