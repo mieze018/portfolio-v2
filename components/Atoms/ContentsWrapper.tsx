@@ -25,16 +25,16 @@ export const ContentsWrapper = ({
   children: React.ReactNode
   $key: string
 }) => {
-  const ref = useContentsWrapperRef($key)
+  const { ref, attachRef } = useContentsWrapperRef($key)
   const { onExitComplete } = usePageTransitionScroll(ref)
   const initialDelay = useInitialLoadDelay(1)
 
   return (
     <>
       <style>{sunkShortAnimation}</style>
-      <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
+      <AnimatePresence initial={false} mode="wait" onExitComplete={onExitComplete}>
         <motion.section
-          ref={ref}
+          ref={attachRef}
           key={$key}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

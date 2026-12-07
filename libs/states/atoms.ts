@@ -6,4 +6,4 @@ export const contentsWrapperState = atom<HTMLElement | null>(null)
 
 // Why: JSX.Element → ModalPhoto (plain object) に変更。
 // シリアライズ可能になり、テストでのモックが容易に。
-export const modalPhotoState = atom<ModalPhoto | null>(null)
+export const modalPhotoState = atom<{ pathname: string; photo: ModalPhoto } | null>(null)

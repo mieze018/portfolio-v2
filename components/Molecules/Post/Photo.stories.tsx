@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { Tumblr } from 'libs/@type/api/tumblr'
 import { userEvent } from 'storybook/test'
 import { Photo } from './Photo'
@@ -12,7 +12,7 @@ const meta: Meta<typeof Photo> = {
 export default meta
 type Story = StoryObj<typeof Photo>
 
-const testImage = 'https://picsum.photos/id/4/800/600'
+const testImage = './story-images/4-800x600.jpg'
 
 const mockPhoto: Tumblr.Photo = {
   caption: 'Sample photo caption',

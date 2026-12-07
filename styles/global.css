@@ -82,8 +82,8 @@
 }
 
 @theme inline {
-  --font-jp: var(--font-noto-serif-jp);
-  --font-en: var(--font-cormorant-garamond);
+  --font-jp: var(--font-noto-serif-jp-variable);
+  --font-en: var(--font-eb-garamond-variable);
 }
 
 /*
@@ -104,6 +104,8 @@
   }
 
   :root {
+    --font-noto-serif-jp-variable: "Noto Serif JP Variable", serif;
+    --font-eb-garamond-variable: "EB Garamond Variable", serif;
     /*
       Why: @theme に置くと Tailwind がビルド時に var() を解決してしまう可能性がある。
       ここに置くことでランタイム解決を保証し、セレクタ内での --text-shadow-alpha 上書きが機能する。
@@ -118,6 +120,11 @@
 }
 
 @layer base {
+  /* DOM 交換中はヘッダーの高さの変化に対する自動補正を止め、退出元の表示位置を保つ。 */
+  html[data-astro-transition] {
+    overflow-anchor: none;
+  }
+
   body {
     /* @apply scroll-smooth; //ページ移管時にスムーズにスクロールして欲しくない */
     @apply text-sm leading-normal tracking-wider text-primary accent-main/60 caret-main/60 md:text-base;
@@ -246,53 +253,44 @@
     }
   }
 
-  .fade-outer-anim {
-    animation: fade-outer linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 23vh;
-  }
-
-
-  /* Navのみ */
-
-    /* スクロール量に応じて brightness / blur を変更 */
   @keyframes nav-scroll-base {
     from { filter: brightness(1);}
     to { filter: brightness(1.14);}
   }
 
-  .nav-scroll-anim {
-    animation: nav-scroll-base linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 23vh;
-  }
-
-  /* md 以上のブレークポイントでのみ blur を付加するため @media クエリで animation-name を切り替える。 */
   @keyframes nav-scroll-md {
     from { filter: brightness(1);}
     to { filter: brightness(1.14) blur(1px);}
   }
 
-  @media (width >= 768px) {
-    /* Why: CSS @media クエリでは CSS 変数が使えないため、Tailwind のデフォルト md ブレークポイント値を直接指定する */
+  @supports (animation-timeline: scroll(root)) {
+    /* Why: 短縮形にするとビルド時に scroll(root) が組み込まれ、宣言が無効になる。 */
+    .fade-outer-anim,
     .nav-scroll-anim {
-      animation-name: nav-scroll-md;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 23vh;
+    }
+
+    .fade-outer-anim {
+      animation-name: fade-outer;
+    }
+
+    .nav-scroll-anim {
+      animation-name: nav-scroll-base;
+    }
+
+    /* Tailwind の md 幅からナビにもぼかしを加える。 */
+    @media (width >= 768px) {
+      .nav-scroll-anim {
+        animation-name: nav-scroll-md;
+      }
     }
   }
 
   /* Post */
 
-  /*
-    ビューポートへの進入・退出に連動してスタイル付与。
-    Why: animation-fill-mode: backwards/both は scroll-driven animations と組み合わせると
-    ブラウザによって信頼性が低い。そのため初期状態（blur あり）を CSS プロパティ直書きで担保し、
-    両アニメーションは forwards のみにする。
-    - entry 前: .post-reveal-anim のベーススタイルが適用（blur あり）
-    - entry 中: post-enter が上書き（アニメーション中）
-    - cover 中: post-enter の forwards fill が残る（blur なし）
-    - exit 中: post-exit が上書き（後に書いた方が優先）
-    - exit 後: post-exit の forwards fill が残る（blur あり）
-  */
   @keyframes post-enter {
     from {
       filter: blur(16px) brightness(1.5);
@@ -317,17 +315,14 @@
     }
   }
 
-  .post-reveal-anim {
-    /* Why: backwards fill の代わりにベーススタイルとして初期状態を明示指定 */
-
-    animation:
-      post-enter linear forwards,
-      post-exit linear forwards;
+  @supports (animation-timeline: view()) {
+    .post-reveal-anim {
+      /* Why: 短縮形はビルド時に view() まで取り込み、ブラウザが宣言全体を無視する。 */
+      animation-name: post-enter, post-exit;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
       animation-timeline: view(), view();
-
-    /* １つ目のアニメーションは開始も終了もentryをトリガーにし、2つ目のアニメーションは開始も終了もexitをトリガーにする */
-    animation-range:
-      entry 0% entry 30%,
-      exit 62% exit 80%;
+      animation-range: entry 0% entry 30%, exit 62% exit 80%;
+    }
   }
 }

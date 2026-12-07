@@ -6,7 +6,7 @@ import type { ModalPhoto } from 'libs/states/types'
 import { createElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Why: useHash は Next.js の useRouter に依存するため、テスト環境ではモックする
+// Why: useHash はブラウザの履歴に依存するため、テスト環境ではモックする
 const mockSetHash = vi.fn()
 vi.mock('libs/useHash', () => ({
   useHash: vi.fn(() => ['', mockSetHash]),
@@ -59,7 +59,7 @@ describe('useModalControl', () => {
   })
 
   it('close() で photo が null になり、hash が空になる', () => {
-    store.set(modalPhotoState, testPhoto)
+    store.set(modalPhotoState, { pathname: '/', photo: testPhoto })
     mockUseHash.mockReturnValue(['closeup', mockSetHash])
 
     const { result } = renderHook(() => useModalControl(), {
@@ -75,7 +75,7 @@ describe('useModalControl', () => {
   })
 
   it('hash が closeup かつ photo がある場合のみ isOpen=true', () => {
-    store.set(modalPhotoState, testPhoto)
+    store.set(modalPhotoState, { pathname: '/', photo: testPhoto })
     mockUseHash.mockReturnValue(['closeup', mockSetHash])
 
     const { result } = renderHook(() => useModalControl(), {
