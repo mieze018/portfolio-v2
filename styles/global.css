@@ -120,6 +120,11 @@
 }
 
 @layer base {
+  /* DOM 交換中はヘッダーの高さの変化に対する自動補正を止め、退出元の表示位置を保つ。 */
+  html[data-astro-transition] {
+    overflow-anchor: none;
+  }
+
   body {
     /* @apply scroll-smooth; //ページ移管時にスムーズにスクロールして欲しくない */
     @apply text-sm leading-normal tracking-wider text-primary accent-main/60 caret-main/60 md:text-base;
