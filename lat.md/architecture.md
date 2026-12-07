@@ -49,6 +49,7 @@ Astro の getImage でビルド時にWebPを生成し、ReactにはURLだけ渡�
 GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes を使う。
 コンテンツの DOM 参照は [[libs/hooks/useContentsWrapperRef.ts]] の callback ref で更新する。
 通常のリンク遷移では、Astro の DOM 交換中も退出元のスクロール位置を保つ。
+交換中はブラウザのスクロールアンカー補正を止め、ヘッダーが縮んだ際に位置が再補正されるのを防ぐ。
 本文は Motion で順にフェードアウト・インし、遷移先の DOM が接続されたらその位置へスクロールする。
 
 fixtures モードだけ [[libs/test/fixtureContent.ts]] を使う。本番でAPIが失敗したときは
