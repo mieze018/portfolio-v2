@@ -107,6 +107,9 @@
     "*.{ts,tsx,js,jsx,json}": "pnpm check:staged"
   },
   "pnpm": {
+    "overrides": {
+      "ws@>=8.0.0 <8.23.0": "8.23.1"
+    },
     "onlyBuiltDependencies": ["cypress", "esbuild", "sharp"],
     "patchedDependencies": {
       "lat.md@0.11.0": "patches/lat.md@0.11.0.patch"
