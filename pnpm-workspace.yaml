@@ -11,4 +11,3 @@ allowBuilds:
 publicHoistPattern:
   - '*eslint*'
   - '*prettier*'
-  - '@swc/core'
