@@ -18,8 +18,7 @@ Notion の DB もページネーションで全件取得する。API の取得�
 
 ## ローカル開発
 
-Node.js **22.23.4** / pnpm **10.33.0** を使用する。Node の引き上げは Astro 7 と
-React integration の要求バージョンに合わせたもの。
+Node.js **24.23.0** / pnpm **10.33.0** を使用する。CI は `.node-version`、ローカルの mise は `.mise.toml` を参照する。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -152,7 +151,7 @@ Workers Buildsを使う場合:
 | 検証するブランチ | `feat/astro-cloudflare-pages` |
 | ビルドコマンド | `pnpm run build` |
 | プレビューコマンド | `npx wrangler preview` |
-| Node | `NODE_VERSION=22.23.4` |
+| Node | リポジトリの `.node-version` を参照。ビルド変数 `NODE_VERSION` を指定している場合は `24.23.0` |
 | pnpm | `PNPM_VERSION=10.33.0` |
 
 プレビューブランチのビルドとプレビューURLを有効にする。

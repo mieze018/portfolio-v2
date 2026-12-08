@@ -101,7 +101,7 @@ uv tool pip install --upgrade graphifyy
 
 ## CI Workflows
 
-GitHub Actions で以下のワークフローを実行。Node 22.23.4 / pnpm 10.33.0 を使用。Node バージョンは `.node-version` で参照する。
+GitHub Actions で以下のワークフローを実行。Node 24.23.0 / pnpm 10.33.0 を使用。Node バージョンは `.node-version` で参照する。
 
 `actions/setup-node` は `.mise.toml` の TOML パースに非互換があるため `.node-version` を採用。mise を使う場合は `.mise.toml` も同じバージョンに合わせておく。
 
@@ -136,7 +136,7 @@ GitHub Actions で以下のワークフローを実行。Node 22.23.4 / pnpm 10.
   `.storybook/images/{id}-{幅}x{高さ}.jpg` に残し、撮影時は Storybook から配信する。
 - Cloudflare アカウントは PR の CI / VRT には不要。Workers への配信時に必要。
 
-Node は Astro 7 が要求する 22.23.4 以上へ更新した。Cloudflare Workers Static Assets のコマンドは
+Cloudflare Workers Static Assets のコマンドは
 `pnpm build`、出力は `dist`。本番切り替え・認証・画像配信の詳細は
 [移行ガイド](../docs/CLOUDFLARE_MIGRATION.md) を参照。
 
