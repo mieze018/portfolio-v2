@@ -51,6 +51,7 @@ lat check
 - コードファイルを変更したら graphify update . を実行してグラフを更新する
 
 %% lat:begin %%
+
 # Before starting work
 
 Use Lat's knowledge graph to ground each task before changing code.
@@ -116,9 +117,11 @@ Key tests can be described as sections in `lat.md/` files (e.g. `tests.md`). Add
 
 ```markdown
 ---
+
 lat:
-  require-code-mention: true
+require-code-mention: true
 ---
+
 # Tests
 
 Authentication and authorization test specifications.
@@ -128,9 +131,11 @@ Authentication and authorization test specifications.
 Verify credential validation and error handling for the login endpoint.
 
 ### Rejects expired tokens
+
 Tokens past their expiry timestamp are rejected with 401, even if otherwise valid.
 
 ### Handles missing password
+
 Login request without a password field returns 400 with a descriptive error.
 ```
 

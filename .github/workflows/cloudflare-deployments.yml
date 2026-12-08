@@ -2,7 +2,7 @@ name: Record Cloudflare deployment
 
 on:
   check_run:
-    types: [completed]
+    types: [ completed ]
   workflow_dispatch:
     inputs:
       check_run_id:

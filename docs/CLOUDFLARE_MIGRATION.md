@@ -34,12 +34,12 @@ pnpm preview
 実データは `.env.example` を参考にローカルの `.env` に設定して `pnpm dev` / `pnpm build` を使用する。
 `.env` は Git 管理しない。
 
-| 変数 | 用途・公開範囲 |
-| --- | --- |
-| `NOTION_TOKEN` | ビルド専用の認証情報。`libs/notionDB.ts` の DB / ページへのアクセス権限が必要 |
-| `TUMBLR_API_KEY` | ビルド専用。mieze018.tumblr.com の投稿取得 |
-| `PUBLIC_FORM_ID` | 公開可能な Formspree のフォーム ID。未設定時はメールアドレスを表示 |
-| `PUBLIC_GOOGLE_ANALYTICS_ID` | 公開可能な GA の測定 ID。未設定時は計測スクリプトを出力しない |
+| 変数                         | 用途・公開範囲                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| `NOTION_TOKEN`               | ビルド専用の認証情報。`libs/notionDB.ts` の DB / ページへのアクセス権限が必要 |
+| `TUMBLR_API_KEY`             | ビルド専用。mieze018.tumblr.com の投稿取得                                    |
+| `PUBLIC_FORM_ID`             | 公開可能な Formspree のフォーム ID。未設定時はメールアドレスを表示            |
+| `PUBLIC_GOOGLE_ANALYTICS_ID` | 公開可能な GA の測定 ID。未設定時は計測スクリプトを出力しない                 |
 
 移行期間中は、既存の `NEXT_PUBLIC_NOTION_TOKEN`、`NEXT_PUBLIC_api_Key`、
 `NEXT_PUBLIC_FORM`、`NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` も対応する値の代替として読み取る。
@@ -143,16 +143,16 @@ pnpm exec wrangler preview
 
 Workers Buildsを使う場合:
 
-| 項目 | 値 |
-| --- | --- |
-| リポジトリ | `mieze018/portfolio-v2` |
-| ルート | リポジトリのルート |
-| プロダクションブランチ | `master` |
-| 検証するブランチ | `feat/astro-cloudflare-pages` |
-| ビルドコマンド | `pnpm run build` |
-| プレビューコマンド | `npx wrangler preview` |
-| Node | ビルド変数 `NODE_VERSION` を指定する場合は [.node-version](../.node-version) と同じ値 |
-| pnpm | ビルド変数 `PNPM_VERSION` を指定する場合は [package.json](../package.json) の `packageManager` にあるバージョン番号 |
+| 項目                   | 値                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| リポジトリ             | `mieze018/portfolio-v2`                                                                                             |
+| ルート                 | リポジトリのルート                                                                                                  |
+| プロダクションブランチ | `master`                                                                                                            |
+| 検証するブランチ       | `feat/astro-cloudflare-pages`                                                                                       |
+| ビルドコマンド         | `pnpm run build`                                                                                                    |
+| プレビューコマンド     | `npx wrangler preview`                                                                                              |
+| Node                   | ビルド変数 `NODE_VERSION` を指定する場合は [.node-version](../.node-version) と同じ値                               |
+| pnpm                   | ビルド変数 `PNPM_VERSION` を指定する場合は [package.json](../package.json) の `packageManager` にあるバージョン番号 |
 
 プレビューブランチのビルドとプレビューURLを有効にする。
 `wrangler deploy` はWorkerのプロダクションへ配信するため、ブランチの検証には使わない。

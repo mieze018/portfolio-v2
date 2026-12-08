@@ -1,4 +1,5 @@
 ---
+
 name: create-stories
 description: コンポーネントの .stories.tsx と .mdx を生成する。コンポーネントファイルのパスを渡すと、同ディレクトリに Storybook ファイルを作成する。既存ファイルがあればスキップする。
 user_invocable: true

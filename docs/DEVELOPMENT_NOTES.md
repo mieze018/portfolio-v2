@@ -1,6 +1,5 @@
 # Development Notes
 
-
 ## セットアップ補足
 
 ### Windows 環境での Git 設定
