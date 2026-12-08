@@ -96,7 +96,7 @@
     "lat.md": "^0.11.0",
     "lint-staged": "^17.0.5",
     "playwright": "^1.58.2",
-    "postcss": "^8.5.10",
+    "postcss": "^8.5.23",
     "storybook": "^10.3.4",
     "storybook-addon-pseudo-states": "^10.3.4",
     "stylelint": "^17.6.0",
