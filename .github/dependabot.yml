@@ -3,14 +3,21 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
+      timezone: 'Asia/Tokyo'
+      time: '09:00'
     ignore:
-      # @types/* を含むものを無視
+      # 型定義も patch・minor の週次グループに含める。major の除外は従来どおり。
       - dependency-name: '*@types*'
-      - dependency-name: '*'
-        # メジャーのみにする
-        update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+        update-types: ['version-update:semver-major']
     groups:
+      npm-patch:
+        patterns: ['*']
+        update-types: ['patch']
+      npm-minor:
+        patterns: ['*']
+        update-types: ['minor']
       react:
         patterns:
           - 'react'
