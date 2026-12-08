@@ -3,6 +3,10 @@
     "storybook-mcp-server": {
       "url": "http://localhost:6006/mcp",
       "type": "http"
+    },
+    "lat": {
+      "command": "lat",
+      "args": ["mcp"]
     }
   }
 }
