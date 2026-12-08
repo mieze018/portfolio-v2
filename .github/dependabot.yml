@@ -1,25 +1,63 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
 version: 2
 updates:
-  - package-ecosystem: 'npm' # See documentation for possible values
-    directory: '/' # Location of package manifests
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
       interval: 'daily'
     ignore:
-      # storybook を含むものを無視
-      - dependency-name: '*storybook*'
       # @types/* を含むものを無視
       - dependency-name: '*@types*'
       - dependency-name: '*'
-        # update-types: ['version-update:semver-patch']
         # メジャーのみにする
         update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+    groups:
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+        update-types:
+          - 'major'
+      tailwindcss:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+        update-types:
+          - 'major'
+      astro:
+        patterns:
+          - 'astro'
+          - '@astrojs/*'
+        update-types:
+          - 'major'
+      vite:
+        patterns:
+          - 'vite'
+          - '@vitejs/*'
+        update-types:
+          - 'major'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+        update-types:
+          - 'major'
+      stylelint:
+        patterns:
+          - '*stylelint*'
+        update-types:
+          - 'major'
+      storybook:
+        patterns:
+          - '*storybook*'
+        update-types:
+          - 'major'
     open-pull-requests-limit: 5
+
   - package-ecosystem: 'github-actions'
-    directory: '/' # Location of package manifests
+    directory: '/'
     schedule:
       interval: 'daily'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
