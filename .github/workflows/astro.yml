@@ -3,11 +3,25 @@ on: [ push, pull_request ]
 permissions:
   contents: read
 jobs:
+  get-playwright-version:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.pw.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pw
+        run: |
+          VERSION=$(node -p "const p = require('./package.json'); (p.devDependencies?.['@playwright/test'] || p.dependencies?.['@playwright/test'] || p.devDependencies?.['playwright'] || p.dependencies?.['playwright']).replace(/^[\^~]/, '')")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
   real-content:
+    needs: get-playwright-version
     # Why: シークレットを使う検証は同一リポジトリの PR に限り、fork や Dependabot では実行しない。
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     # Why: Playwright 1.59 は Ubuntu 26.04 未対応のため、対応済みのOSへ固定する。
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.version }}-noble
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
       CYPRESS_INSTALL_BINARY: "0"
@@ -29,7 +43,6 @@ jobs:
             exit 1
           fi
           pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
       - name: Check real content in desktop and mobile browsers
         run: pnpm exec playwright test --config playwright.real.config.ts
       - uses: actions/upload-artifact@v7
@@ -40,8 +53,12 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 7
+
   static-site:
+    needs: get-playwright-version
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.version }}-noble
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
       CYPRESS_INSTALL_BINARY: "0"
@@ -54,7 +71,6 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:storybook
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
