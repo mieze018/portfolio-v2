@@ -7,10 +7,6 @@ updates:
       day: 'monday'
       timezone: 'Asia/Tokyo'
       time: '09:00'
-    ignore:
-      # 型定義も patch・minor の週次グループに含める。major の除外は従来どおり。
-      - dependency-name: '*@types*'
-        update-types: ['version-update:semver-major']
     groups:
       production-patch:
         dependency-type: production
