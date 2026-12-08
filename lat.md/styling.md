@@ -4,12 +4,12 @@ Tailwind CSS v4 + CVA（class-variance-authority）を組み合わせたスタ�
 
 ## Utility Functions
 
-| 関数 | 用途 |
-| --- | --- |
-| `tw(tag, cva(...))` | HTML 要素にスタイルを付ける |
-| `twe(Component, cva(...))` | React コンポーネントにスタイルを付ける |
-| `cva(...)` | バリアントを定義する |
-| `cn(...classes)` | クラス名をマージする（clsx + tailwind-merge） |
+| 関数                       | 用途                                          |
+| -------------------------- | --------------------------------------------- |
+| `tw(tag, cva(...))`        | HTML 要素にスタイルを付ける                   |
+| `twe(Component, cva(...))` | React コンポーネントにスタイルを付ける        |
+| `cva(...)`                 | バリアントを定義する                          |
+| `cn(...classes)`           | クラス名をマージする（clsx + tailwind-merge） |
 
 ## Usage Examples
 

@@ -88,10 +88,12 @@ graphify hook install
 pnpm graphify
 ```
 claudeで一度だけ実行
+
 ```bash
 graphify claude install
 ```
 graphifyのアップデート
+
 ```bash
 uv tool pip install --upgrade graphifyy
 ```

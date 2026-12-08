@@ -1,5 +1,5 @@
 name: Astro migration
-on: [push, pull_request]
+on: [ push, pull_request ]
 permissions:
   contents: read
 jobs:
@@ -9,15 +9,15 @@ jobs:
     # Why: Playwright 1.59 は Ubuntu 26.04 未対応のため、対応済みのOSへ固定する。
     runs-on: ubuntu-24.04
     env:
-      ASTRO_TELEMETRY_DISABLED: '1'
-      CYPRESS_INSTALL_BINARY: '0'
+      ASTRO_TELEMETRY_DISABLED: "1"
+      CYPRESS_INSTALL_BINARY: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7
         with:
-          node-version-file: '.node-version'
-          cache: 'pnpm'
+          node-version-file: ".node-version"
+          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - name: Build real CMS content
         env:
@@ -43,15 +43,15 @@ jobs:
   static-site:
     runs-on: ubuntu-24.04
     env:
-      ASTRO_TELEMETRY_DISABLED: '1'
-      CYPRESS_INSTALL_BINARY: '0'
+      ASTRO_TELEMETRY_DISABLED: "1"
+      CYPRESS_INSTALL_BINARY: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7
         with:
-          node-version-file: '.node-version'
-          cache: 'pnpm'
+          node-version-file: ".node-version"
+          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm exec playwright install --with-deps chromium

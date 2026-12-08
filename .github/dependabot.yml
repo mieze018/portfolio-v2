@@ -5,21 +5,21 @@
 
 version: 2
 updates:
-  - package-ecosystem: 'npm' # See documentation for possible values
-    directory: '/' # Location of package manifests
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/" # Location of package manifests
     schedule:
-      interval: 'daily'
+      interval: "daily"
     ignore:
       # storybook を含むものを無視
-      - dependency-name: '*storybook*'
+      - dependency-name: "*storybook*"
       # @types/* を含むものを無視
-      - dependency-name: '*@types*'
-      - dependency-name: '*'
+      - dependency-name: "*@types*"
+      - dependency-name: "*"
         # update-types: ['version-update:semver-patch']
         # メジャーのみにする
-        update-types: ['version-update:semver-patch', 'version-update:semver-minor']
+        update-types: [ "version-update:semver-patch", "version-update:semver-minor" ]
     open-pull-requests-limit: 5
-  - package-ecosystem: 'github-actions'
-    directory: '/' # Location of package manifests
+  - package-ecosystem: "github-actions"
+    directory: "/" # Location of package manifests
     schedule:
-      interval: 'daily'
+      interval: "daily"
