@@ -30,6 +30,7 @@ export const tw = <T extends IntrinsicTag, V extends ReturnType<typeof _cva>>(
   tag: T,
   variants: V
 ) => {
+  // biome-ignore lint/correctness/noComponentHookFactories: tw は tag と variants を受け取ってコンポーネントを生成するファクトリ関数
   const ComponentWithVariants = (allProps: TwHtmlProps<T, V>) => {
     // Why: className を先に分離しないと ...props でバリアントのクラス名が上書きされてしまう。
     // twe と同様に [variantClasses, className] でマージする。
@@ -60,6 +61,7 @@ export const twe = <T extends IntrinsicTag | ComponentLike, V extends ReturnType
   component: T,
   variants: V
 ) => {
+  // biome-ignore lint/correctness/noComponentHookFactories: twe は component と variants を受け取ってコンポーネントを生成するファクトリ関数
   const Component = (props: TweComponentProps<T, V>) => {
     const { className, ...restProps } = props
     // biome-ignore lint/suspicious/noExplicitAny: JSX component として扱うための最小限の橋渡し
