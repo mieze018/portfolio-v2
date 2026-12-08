@@ -195,6 +195,7 @@ describe('twe (component wrapper)', () => {
     expect(WrappedDiv.displayName).toBe('twe(div)')
 
     // 無名コンポーネントの場合
+    // biome-ignore lint/correctness/noComponentHookFactories: displayName 推論テスト用のローカル関数コンポーネント
     const AnonymousComponent = (props: React.ComponentPropsWithoutRef<'div'>) => <div {...props} />
     const WrappedAnonymous = twe(AnonymousComponent, buttonVariants)
     expect(WrappedAnonymous.displayName).toBe('twe(AnonymousComponent)')

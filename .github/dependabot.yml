@@ -1,76 +1,76 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      timezone: 'Asia/Tokyo'
-      time: '09:00'
+      interval: "weekly"
+      day: "monday"
+      timezone: "Asia/Tokyo"
+      time: "09:00"
     groups:
       production-patch:
         dependency-type: production
-        patterns: ['*']
-        update-types: ['patch']
+        patterns: [ "*" ]
+        update-types: [ "patch" ]
       production-minor:
         dependency-type: production
-        patterns: ['*']
-        update-types: ['minor']
+        patterns: [ "*" ]
+        update-types: [ "minor" ]
       development-patch:
         dependency-type: development
-        patterns: ['*']
-        update-types: ['patch']
+        patterns: [ "*" ]
+        update-types: [ "patch" ]
       development-minor:
         dependency-type: development
-        patterns: ['*']
-        update-types: ['minor']
+        patterns: [ "*" ]
+        update-types: [ "minor" ]
       react:
         patterns:
-          - 'react'
-          - 'react-dom'
+          - "react"
+          - "react-dom"
         update-types:
-          - 'major'
+          - "major"
       tailwindcss:
         patterns:
-          - 'tailwindcss'
-          - '@tailwindcss/*'
+          - "tailwindcss"
+          - "@tailwindcss/*"
         update-types:
-          - 'major'
+          - "major"
       astro:
         patterns:
-          - 'astro'
-          - '@astrojs/*'
+          - "astro"
+          - "@astrojs/*"
         update-types:
-          - 'major'
+          - "major"
       vite:
         patterns:
-          - 'vite'
-          - '@vitejs/*'
+          - "vite"
+          - "@vitejs/*"
         update-types:
-          - 'major'
+          - "major"
       vitest:
         patterns:
-          - 'vitest'
-          - '@vitest/*'
+          - "vitest"
+          - "@vitest/*"
         update-types:
-          - 'major'
+          - "major"
       stylelint:
         patterns:
-          - '*stylelint*'
+          - "*stylelint*"
         update-types:
-          - 'major'
+          - "major"
       storybook:
         patterns:
-          - '*storybook*'
+          - "*storybook*"
         update-types:
-          - 'major'
+          - "major"
     open-pull-requests-limit: 5
 
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'daily'
+      interval: "daily"
     groups:
       github-actions:
         patterns:
-          - '*'
+          - "*"
