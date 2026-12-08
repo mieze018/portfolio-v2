@@ -5,8 +5,9 @@ Portfolio site of Ayu Nakata, an Osaka, Japan-based artist & illustrator.
 Astro で静的生成し、React / Tailwind CSS / Motion の UI を利用する。
 Cloudflare Workers Static Assets への移行用実装。本番切り替えは別途行う。
 
+Node.js のバージョンは [.node-version](.node-version)、pnpm は [package.json](package.json) の `packageManager` を参照してください。
+
 ```sh
-# Node 24.23.0 / pnpm 10.33.0
 pnpm install --frozen-lockfile
 pnpm dev:fixtures
 ```

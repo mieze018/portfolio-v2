@@ -101,10 +101,11 @@ uv tool pip install --upgrade graphifyy
 
 ## CI Workflows
 
-GitHub Actions で以下のワークフローを実行。Node 24.23.0 / pnpm 10.33.0 を使用。Node バージョンは `.node-version` で参照する。
+GitHub Actions で以下のワークフローを実行。Node.js は [.node-version](../.node-version)、pnpm は [package.json](../package.json) の `packageManager` を参照する。
 
 `actions/setup-node` は `.mise.toml` の TOML パースに非互換があるため `.node-version` を採用。mise を使う場合は `.mise.toml` も同じバージョンに合わせておく。
 
+- **Check Node.js LTS**: master の更新時に Node.js 公式のリリース一覧を確認し、新しい LTS があれば同じ更新 PR を作成・更新する。GitHub Actions による PR 作成をリポジトリ設定で許可する。
 - **lint**: Biome check + lat check + Knip（PR ごと）
 - **test**: Vitest + カバレッジ（PR ごと）
 - **chromatic**: Visual Regression（PR ごと）

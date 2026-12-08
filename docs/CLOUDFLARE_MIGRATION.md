@@ -18,7 +18,7 @@ Notion の DB もページネーションで全件取得する。API の取得�
 
 ## ローカル開発
 
-Node.js **24.23.0** / pnpm **10.33.0** を使用する。CI は `.node-version`、ローカルの mise は `.mise.toml` を参照する。
+Node.js は [.node-version](../.node-version)、pnpm は [package.json](../package.json) の `packageManager` を参照する。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -151,8 +151,8 @@ Workers Buildsを使う場合:
 | 検証するブランチ | `feat/astro-cloudflare-pages` |
 | ビルドコマンド | `pnpm run build` |
 | プレビューコマンド | `npx wrangler preview` |
-| Node | リポジトリの `.node-version` を参照。ビルド変数 `NODE_VERSION` を指定している場合は `24.23.0` |
-| pnpm | `PNPM_VERSION=10.33.0` |
+| Node | ビルド変数 `NODE_VERSION` を指定する場合は [.node-version](../.node-version) と同じ値 |
+| pnpm | ビルド変数 `PNPM_VERSION` を指定する場合は [package.json](../package.json) の `packageManager` にあるバージョン番号 |
 
 プレビューブランチのビルドとプレビューURLを有効にする。
 `wrangler deploy` はWorkerのプロダクションへ配信するため、ブランチの検証には使わない。
