@@ -95,7 +95,6 @@
     "knip": "6.3.1",
     "lat.md": "^0.11.0",
     "lint-staged": "^17.0.5",
-    "playwright": "^1.58.2",
     "postcss": "^8.5.23",
     "storybook": "^11.0.3",
     "storybook-addon-pseudo-states": "^11.0.3",
