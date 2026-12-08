@@ -107,7 +107,8 @@
   },
   "pnpm": {
     "overrides": {
-      "ws@>=8.0.0 <8.23.0": "8.23.1"
+      "ws@>=8.0.0 <8.23.0": "8.23.1",
+      "glob": ">=14.0.6"
     },
     "onlyBuiltDependencies": ["cypress", "esbuild", "sharp"]
   }
