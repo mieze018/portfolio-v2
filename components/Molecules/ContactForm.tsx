@@ -10,6 +10,7 @@ import type { FormEvent } from 'react'
 const Form = tw('form', cva('grid gap-4 w-full md:w-g-61vw m-auto max-w-(--breakpoint-sm)'))
 const RequiredMarkSpan = tw('span', cva('text-main px-1'))
 const Label = tw('label', cva('flex items-center gap-2 py-1'))
+const RequiredMark = () => <RequiredMarkSpan>*</RequiredMarkSpan>
 
 export type formFieldType = {
   label: string
@@ -39,7 +40,6 @@ export type contactFormType = {
  */
 export const ContactForm = ({ state, handleSubmit, formFields }: contactFormType) => {
   const { tb } = useTranslation('common')
-  const RequiredMark = () => <RequiredMarkSpan>*</RequiredMarkSpan>
 
   if (state.succeeded)
     return (
