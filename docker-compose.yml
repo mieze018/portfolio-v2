@@ -1,6 +1,6 @@
 services:
   app: &app
-    image: node:24.23.0
+    image: node:26.14.0
     working_dir: /app
     volumes:
       - .:/app
