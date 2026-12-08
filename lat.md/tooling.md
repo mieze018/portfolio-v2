@@ -116,6 +116,7 @@ GitHub Actions で以下のワークフローを実行。Node 22.23.4 / pnpm 10.
 - `pnpm dev` / `pnpm build` — 実データ。NOTION_TOKEN / TUMBLR_API_KEY をビルド環境へ設定する。
 - `pnpm typecheck` — Astro / React / テストの型チェック。Cypress のグローバル型は除外する。
 - `pnpm test:e2e` — fixture ビルドを起動し、Playwright で静的生成・モーダル・遷移を検証する。
+  Contact のフッターから Works に戻る際は、フェード後の作品一覧の表示位置も確認する。
 - `pnpm preview` — Astroによるdistのローカル検証。
 - ビルド後の `pnpm exec wrangler dev --local` でWorkersの配信経路を確認する。
 - [wrangler.jsonc](../wrangler.jsonc) で末尾スラッシュなしのURLとカスタム404を維持する。
