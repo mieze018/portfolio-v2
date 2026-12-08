@@ -6,7 +6,7 @@ Astro で静的生成し、React / Tailwind CSS / Motion の UI を利用する�
 Cloudflare Workers Static Assets への移行用実装。本番切り替えは別途行う。
 
 ```sh
-# Node 22.23.4 / pnpm 10.33.0
+# Node 24.23.0 / pnpm 10.33.0
 pnpm install --frozen-lockfile
 pnpm dev:fixtures
 ```
