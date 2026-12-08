@@ -12,10 +12,20 @@ updates:
       - dependency-name: '*@types*'
         update-types: ['version-update:semver-major']
     groups:
-      npm-patch:
+      production-patch:
+        dependency-type: production
         patterns: ['*']
         update-types: ['patch']
-      npm-minor:
+      production-minor:
+        dependency-type: production
+        patterns: ['*']
+        update-types: ['minor']
+      development-patch:
+        dependency-type: development
+        patterns: ['*']
+        update-types: ['patch']
+      development-minor:
+        dependency-type: development
         patterns: ['*']
         update-types: ['minor']
       react:
