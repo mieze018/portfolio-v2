@@ -72,6 +72,7 @@ v0.11.0 時点で `buildFileIndex` がパスを `/` のみで分割するため�
 - `pnpm test` — Vitest（unit + Storybook）
 - `pnpm test:unit` — Vitest unit tests のみ（happy-dom 環境）
 - `pnpm test:storybook` — Storybook addon-vitest（Playwright 経由）
+  アドオンが Storybook の preview 設定とアノテーションをテストへ自動適用する。
 - `pnpm cy:test` — Cypress E2E
 
 Vitest の unit テストは `happy-dom`（jsdom ではなく）を使用。
