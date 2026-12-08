@@ -1,0 +1,44 @@
+name: Check Node.js LTS
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: node-lts-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Check official Node.js releases
+        id: node
+        run: |
+          curl --fail --silent --show-error --retry 3 https://nodejs.org/dist/index.json -o "$RUNNER_TEMP/node-releases.json"
+          python3 scripts/update-node-lts.py "$RUNNER_TEMP/node-releases.json" >> "$GITHUB_OUTPUT"
+
+      - name: Create or refresh the Node.js update PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          base: master
+          branch: automation/node-lts
+          delete-branch: true
+          title: 'chore: Node.js を ${{ steps.node.outputs.latest }} LTS に更新'
+          commit-message: 'chore: update Node.js to ${{ steps.node.outputs.latest }} LTS'
+          body: |
+            Node.js を ${{ steps.node.outputs.current }} から ${{ steps.node.outputs.latest }} LTS に更新します。
+
+            Cloudflare のビルド変数で NODE_VERSION を固定している場合は、マージ時に同じ値へ更新してください。
+
+            [Node.js のリリース情報](https://nodejs.org/en/blog/release/v${{ steps.node.outputs.latest }})
