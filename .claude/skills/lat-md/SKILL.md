@@ -1,9 +1,10 @@
 ---
+
 name: lat-md
 description: >-
-  Writing and maintaining lat.md documentation files — structured markdown that
-  describes a project's architecture, design decisions, and test specs. Use when
-  creating, editing, or reviewing files in the lat.md/ directory.
+Writing and maintaining lat.md documentation files — structured markdown that
+describes a project's architecture, design decisions, and test specs. Use when
+creating, editing, or reviewing files in the lat.md/ directory.
 ---
 
 # lat.md Authoring Guide
@@ -19,6 +20,7 @@ Project-specific lat documentation belongs in `lat.md/`. Do not modify this gene
 Treat `lat.md/` as a focused snapshot of the current implemented state. Plans may be drafted in `lat.md/` alongside implementation, with the intent that by commit time they describe what was implemented. Otherwise, keep proposals, hypothetical designs, and future work outside `lat.md/` unless the user explicitly requests them there. A planning-only task does not require a knowledge-graph update. Do not use it as a journal or changelog, and do not grow it just to record insignificant implementation details.
 
 Good candidates for sections:
+
 - Architecture decisions and their rationale
 - Domain concepts and business rules
 - API contracts and protocols
@@ -26,6 +28,7 @@ Good candidates for sections:
 - Non-obvious constraints or invariants
 
 Bad candidates:
+
 - Step-by-step code walkthroughs (the code itself is the walkthrough)
 - Auto-generated API docs (use tools for that)
 - Journal/changelog entries for each change
@@ -115,12 +118,12 @@ Unsupported formats validate as references but cannot be opened by Lat. A `#frag
 Reference functions, classes, constants, and methods in source files:
 
 ```markdown
-[[src/config.ts#getConfigDir]]          — function
-[[src/server.ts#App#listen]]            — class method
-[[lib/utils.py#parse_args]]             — Python function
-[[src/lib.rs#Greeter#greet]]            — Rust impl method
-[[src/app.go#Greeter#Greet]]            — Go method
-[[src/app.h#Greeter]]                   — C struct
+[[src/config.ts#getConfigDir]] — function
+[[src/server.ts#App#listen]] — class method
+[[lib/utils.py#parse_args]] — Python function
+[[src/lib.rs#Greeter#greet]] — Rust impl method
+[[src/app.go#Greeter#Greet]] — Go method
+[[src/app.h#Greeter]] — C struct
 ```
 
 When prose names an implementation symbol or a behavior governed by one, link the symbol instead of using a bare code span or copying its literal value. Prefer `[[src/config.ts#DEFAULT_TIMEOUT]]` (or `[[src/config.ts#DEFAULT_TIMEOUT|the default timeout]]`) over a bare identifier or copied value. Keep the behavioral explanation in prose; the link makes its implementation binding navigable and validated.
@@ -152,9 +155,11 @@ Describe tests as sections in `lat.md/` files. Add frontmatter to require that e
 
 ```markdown
 ---
+
 lat:
-  require-code-mention: true
+require-code-mention: true
 ---
+
 # Tests
 
 Authentication test specifications.
@@ -181,6 +186,7 @@ def test_rejects_expired_tokens():
 ```
 
 Rules:
+
 - Every leaf section under `require-code-mention: true` must be referenced by exactly one `@lat:` comment
 - Every section MUST have a description — at least one sentence explaining what the test verifies and why
 - `lat check` flags unreferenced specs and dangling code refs
@@ -201,6 +207,7 @@ Currently the only supported field is `require-code-mention` for test spec enfor
 ## Validation
 
 Always run `lat check` after editing `lat.md/` files. It validates:
+
 - All wiki links point to existing sections, repository paths, or source code symbols
 - All relative markdown links point to existing files
 - Full and collapsed reference-style links have definitions

@@ -2,7 +2,7 @@ name: Check Node.js LTS
 
 on:
   push:
-    branches: [master]
+    branches: [ master ]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,8 @@ jobs:
           base: master
           branch: automation/node-lts
           delete-branch: true
-          title: 'chore: Node.js を ${{ steps.node.outputs.latest }} LTS に更新'
-          commit-message: 'chore: update Node.js to ${{ steps.node.outputs.latest }} LTS'
+          title: "chore: Node.js を ${{ steps.node.outputs.latest }} LTS に更新"
+          commit-message: "chore: update Node.js to ${{ steps.node.outputs.latest }} LTS"
           body: |
             Node.js を ${{ steps.node.outputs.current }} から ${{ steps.node.outputs.latest }} LTS に更新します。
 
