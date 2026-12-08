@@ -1,0 +1,85 @@
+name: Record Cloudflare deployment
+
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      check_run_id:
+        description: Completed Cloudflare check run ID to record
+        required: true
+        type: string
+
+permissions:
+  checks: read
+  deployments: write
+
+jobs:
+  record:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+       github.event.check_run.name == 'Workers Builds: portfolio-v2')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare-deployment-${{ github.event.check_run.id || inputs.check_run_id }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          CHECK_RUN_ID: ${{ github.event.check_run.id || inputs.check_run_id }}
+        with:
+          script: |
+            const repo = context.repo
+            const { data: run } = await github.rest.checks.get({
+              ...repo, check_run_id: Number(process.env.CHECK_RUN_ID),
+            })
+            if (run.app?.slug !== 'cloudflare-workers-and-pages' ||
+                run.name !== 'Workers Builds: portfolio-v2' || run.status !== 'completed') {
+              throw new Error('Expected a completed portfolio-v2 Cloudflare check run')
+            }
+            if (['neutral', 'skipped'].includes(run.conclusion)) return
+
+            const { data: suite } = await github.rest.checks.getSuite({
+              ...repo, check_suite_id: run.check_suite.id,
+            })
+            const build = new URL(run.details_url)
+            const previewName = build.pathname.match(/\/previews\/([a-z0-9-]+)\/builds\//)?.[1]
+            if (!previewName && !suite.head_branch) throw new Error('Missing build branch')
+            const production = !previewName && suite.head_branch === context.payload.repository.default_branch
+            const environment = production ? 'Production' : 'Preview'
+            const state = run.conclusion === 'success' ? 'success' :
+              run.conclusion === 'failure' ? 'failure' : 'error'
+
+            // A failed preview can have a build log before Cloudflare assigns a preview hostname.
+            let environmentUrl
+            if (state === 'success') {
+              if (production) environmentUrl = 'https://www.mieze018.net'
+              else if (previewName) environmentUrl = `https://${previewName}-portfolio-v2.morning-flower-d5d0.workers.dev`
+            }
+
+            const deployments = github.rest.repos
+            const records = await github.paginate(deployments.listDeployments, {
+              ...repo, sha: run.head_sha, environment, per_page: 100,
+            })
+            let record = records.find(item => item.payload?.cloudflare_check_run_id === run.id)
+            if (!record) {
+              const response = await deployments.createDeployment({
+                ...repo, ref: run.head_sha, environment,
+                auto_merge: false, required_contexts: [],
+                production_environment: production, transient_environment: !production,
+                payload: { cloudflare_check_run_id: run.id },
+                description: 'Cloudflare Workers Builds',
+              })
+              record = response.data
+            }
+            const params = { ...repo, deployment_id: record.id }
+            const { data: [latest] } = await deployments.listDeploymentStatuses({ ...params, per_page: 1 })
+            if (latest?.state === state && latest.log_url === run.details_url &&
+                (latest.environment_url || '') === (environmentUrl || '')) return
+            await deployments.createDeploymentStatus({
+              ...params, state, environment_url: environmentUrl, log_url: run.details_url,
+              description: `Cloudflare build: ${run.conclusion}`,
+              // Previews on other branches can still be live.
+              auto_inactive: production,
+            })

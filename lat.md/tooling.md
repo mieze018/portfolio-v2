@@ -109,6 +109,8 @@ GitHub Actions で以下のワークフローを実行。Node 22.23.4 / pnpm 10.
 - **test**: Vitest + カバレッジ（PR ごと）
 - **chromatic**: Visual Regression（PR ごと）
 - **cypress**: E2E テスト（PR ごと）
+- **Record Cloudflare deployment**: Workers Builds の完了結果を同じコミットの GitHub Deployment に記録する。本番は `Production`、各ブランチは `Preview` に表示する。成功した Worker Preview は公開 URL、各ビルドは Cloudflare のログにリンクする。
+  既に完了したビルドは Actions の「Run workflow」で GitHub のチェックラン ID（Cloudflare の Build ID とは別）を指定すれば記録できる。再実行しても同じ Deployment を使う。
 
 ## Astro / Cloudflare Workers Static Assets
 
