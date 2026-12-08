@@ -65,7 +65,7 @@
     "@biomejs/biome": "^2.4.7",
     "@chromatic-com/storybook": "^5.6.1",
     "@dreamsicle.io/stylelint-config-tailwindcss": "^1.2.2",
-    "@playwright/test": "^1.55.1",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/addon-links": "^11.0.3",
