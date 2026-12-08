@@ -39,6 +39,4 @@ jobs:
           body: |
             Node.js を ${{ steps.node.outputs.current }} から ${{ steps.node.outputs.latest }} LTS に更新します。
 
-            Cloudflare のビルド変数で NODE_VERSION を固定している場合は、マージ時に同じ値へ更新してください。
-
             [Node.js のリリース情報](https://nodejs.org/en/blog/release/v${{ steps.node.outputs.latest }})
