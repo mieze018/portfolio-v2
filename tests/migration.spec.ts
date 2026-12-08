@@ -165,6 +165,25 @@ test('ページ遷移後のコンテンツ位置とブラウザバックが動�
   await expect(page.getByText('Migration preview only.')).toBeVisible()
 })
 
+test('Contact のフッターから Works に戻ると作品一覧の先頭までスクロールする', async ({ page }) => {
+  await page.goto('/contact')
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+
+  const worksLink = page.getByRole('contentinfo').getByRole('link', { name: 'Works', exact: true })
+  await worksLink.scrollIntoViewIfNeeded()
+  const footerScrollY = await page.evaluate(() => window.scrollY)
+  await worksLink.click()
+
+  await expect(page).toHaveURL('/')
+  const works = page.locator('section').filter({ has: page.locator('article') })
+  await expect(works).toContainText('personal work')
+  await expect(works).toHaveCSS('opacity', '1')
+  await expect
+    .poll(() => works.evaluate((section) => Math.abs(section.getBoundingClientRect().top)))
+    .toBeLessThan(50)
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(footerScrollY)
+})
+
 test('リンク遷移のフェードアウト中は表示位置を保つ', async ({ page }) => {
   await page.goto('/about')
   await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
