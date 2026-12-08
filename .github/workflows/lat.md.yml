@@ -3,12 +3,14 @@ on:
   pull_request:
 permissions:
   contents: read
+
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: vercel-labs/lat.md@action-v1
+      - uses: actions/setup-node@v4
         with:
-          working-directory: .
-          profile: 'false'
+          node-version: 26
+      - run: npm install -g @lat.md/core
+      - run: lat-core check
