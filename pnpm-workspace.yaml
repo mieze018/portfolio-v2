@@ -1,6 +1,6 @@
 overrides:
-  'ws@>=8.0.0 <8.23.0': 8.23.1
-  glob: '>=14.0.6'
+  "ws@>=8.0.0 <8.23.0": 8.23.1
+  glob: ">=14.0.6"
 
 allowBuilds:
   cypress: true
@@ -9,5 +9,8 @@ allowBuilds:
   workerd: false
 
 publicHoistPattern:
-  - '*eslint*'
-  - '*prettier*'
+  - "*eslint*"
+  - "*prettier*"
+
+minimumReleaseAgeExclude:
+  - vite@8.4.2
