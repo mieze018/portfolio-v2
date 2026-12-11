@@ -240,3 +240,31 @@ test('実績のある About ページを hydration エラーなく表示する',
   await expect(page.getByText('『Migration preview book』')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('遷移先の本文が途中の透明度を経て表示される', async ({ page }) => {
+  await page.goto('/contact')
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+
+  const sawFadeIn = await page.evaluate(async () => {
+    const started = performance.now()
+    document.querySelector<HTMLAnchorElement>('a[href="/about"]')?.click()
+    while (performance.now() - started < 3000) {
+      await new Promise(requestAnimationFrame)
+      const section = document.querySelector('section.relative')
+      if (
+        location.pathname !== '/about' ||
+        !section ||
+        !section.textContent?.includes('Migration preview book')
+      ) {
+        continue
+      }
+      const opacity = Number(getComputedStyle(section).opacity)
+      if (opacity > 0 && opacity < 1) {
+        return true
+      }
+    }
+    return false
+  })
+  expect(sawFadeIn).toBe(true)
+  await expect(page.locator('section.relative').first()).toHaveCSS('opacity', '1')
+})

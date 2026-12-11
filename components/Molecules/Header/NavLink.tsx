@@ -32,8 +32,6 @@ export const NavLinks = ({
     <>
       {routes.map((route) => {
         const isLinkToCurrentPath = pathname === route.pathname
-        /** コンテンツまでスクロールさせるかどうか */
-        const isToScrollToContentWrapper = route.pathname === '/' || isLinkToCurrentPath
         return (
           <a
             href={route.pathname}
@@ -50,7 +48,9 @@ export const NavLinks = ({
                 event.button === 0
               ) {
                 event.preventDefault()
-                if (isToScrollToContentWrapper) contentsWrapper?.scrollIntoView()
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                const smooth = route.pathname === '/' && !reduceMotion
+                contentsWrapper?.scrollIntoView(smooth ? { behavior: 'smooth' } : undefined)
               }
             }}
             data-testid={`nav-link-${route.pathname}`}
