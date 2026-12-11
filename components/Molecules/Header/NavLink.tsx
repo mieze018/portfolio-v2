@@ -1,6 +1,5 @@
 import { cva } from 'class-variance-authority'
-import { useAtomValue } from 'jotai'
-import { contentsWrapperState } from 'libs/states/atoms'
+import { useNavLinkClick } from 'libs/hooks/useNavLinkClick'
 import { usePathname } from 'libs/usePathname'
 
 const spanVariants = cva(
@@ -27,32 +26,18 @@ export const NavLinks = ({
   }[]
 }) => {
   const pathname = usePathname()
-  const contentsWrapper = useAtomValue(contentsWrapperState)
+  const handleClick = useNavLinkClick(pathname)
   return (
     <>
       {routes.map((route) => {
         const isLinkToCurrentPath = pathname === route.pathname
-        /** コンテンツまでスクロールさせるかどうか */
-        const isToScrollToContentWrapper = route.pathname === '/' || isLinkToCurrentPath
         return (
           <a
             href={route.pathname}
             key={route.pathname}
             className="group"
             aria-current={isLinkToCurrentPath ? 'page' : undefined}
-            onClick={(event) => {
-              if (
-                isLinkToCurrentPath &&
-                !event.ctrlKey &&
-                !event.metaKey &&
-                !event.shiftKey &&
-                !event.altKey &&
-                event.button === 0
-              ) {
-                event.preventDefault()
-                if (isToScrollToContentWrapper) contentsWrapper?.scrollIntoView()
-              }
-            }}
+            onClick={handleClick}
             data-testid={`nav-link-${route.pathname}`}
           >
             <span className={spanVariants({ isCurrent: isLinkToCurrentPath })}>{route.name}</span>

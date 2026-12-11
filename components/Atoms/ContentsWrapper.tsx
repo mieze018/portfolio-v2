@@ -37,9 +37,8 @@ export const ContentsWrapper = ({
           ref={attachRef}
           key={$key}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, delay: initialDelay }}
+          animate={{ opacity: 1, transition: { duration: 0.4, delay: initialDelay } }}
+          exit={{ opacity: 0, transition: { duration: 0.2, delay: initialDelay } }}
           className={cva('relative px-0 py-6 top-contentWrapperTop pt-contentWrapperTopPadding')()}
           style={{
             animation: 'sunkShort 0.618s 0s ease-out forwards',

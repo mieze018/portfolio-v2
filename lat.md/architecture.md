@@ -50,7 +50,8 @@ GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes
 コンテンツの DOM 参照は [[libs/hooks/useContentsWrapperRef.ts]] の callback ref で更新する。
 通常のリンク遷移では、Astro の DOM 交換中も退出元のスクロール位置を保つ。
 交換中はブラウザのスクロールアンカー補正を止め、ヘッダーが縮んだ際に位置が再補正されるのを防ぐ。
-本文は Motion で順にフェードアウト・インし、遷移先の DOM が接続されたらその位置へスクロールする。
+本文は Motion で順にフェードアウト・インする。フェードインはフェードアウトより長くし、遷移先の DOM が接続されたらその位置へスクロールする。
+[[libs/hooks/useNavLinkClick.ts#useNavLinkClick]] でトップページの Works を選ぶと、本文をフェードアウトして作品一覧の先頭に移動し、フェードインする。動きを減らす設定では即座に移動する。
 
 fixtures モードだけ [[libs/test/fixtureContent.ts]] を使う。本番でAPIが失敗したときは
 ビルドを止め、テストデータを自動で代用しない。セットアップは [[tooling]] を参照。
