@@ -121,7 +121,7 @@ GitHub Actions で以下のワークフローを実行。Node.js は [.node-vers
 - `pnpm dev:fixtures` / `pnpm build:fixtures` — 認証不要の明示的な検証モード。バナーと noindex 付き。
 - `pnpm dev` / `pnpm build` — 実データ。NOTION_TOKEN / TUMBLR_API_KEY をビルド環境へ設定する。
 - `pnpm typecheck` — Astro / React / テストの型チェック。Cypress のグローバル型は除外する。
-- `pnpm test:e2e` — fixture ビルドを起動し、[[tests/static-pages.spec.ts]]、[[tests/works-gallery.spec.ts]]、[[tests/header-on-scroll.spec.ts]]、[[tests/page-navigation.spec.ts]] で画面の動作を検証する。ナビのクリック処理は [[libs/hooks/useNavLinkClick.spec.tsx]] で単体検証する。
+- `pnpm test:e2e` — fixture ビルドを起動し、[[playwright.config.ts]] の設定に従ってブラウザで画面の動作を検証する。
   Contact のフッターから Works に戻る際は、フェード後の作品一覧の表示位置も確認する。
 - `pnpm preview` — Astroによるdistのローカル検証。
 - ビルド後の `pnpm exec wrangler dev --local` でWorkersの配信経路を確認する。
