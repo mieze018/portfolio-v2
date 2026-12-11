@@ -4,16 +4,22 @@ import { useTranslation } from 'libs/useTranslation'
 const Wrapper = tw('div', cva('px-5 max-w-(--breakpoint-md) m-auto grid gap-y-4 text-xs mb-20'))
 const P = tw('p', cva(''))
 
-export const PrivacyPolicy = () => {
+export const PrivacyPolicy = ({ cloudflareContact = false }: { cloudflareContact?: boolean }) => {
   return (
     <>
-      <SwitchLang lang="ja" />
-      <SwitchLang lang="en" />
+      <SwitchLang lang="ja" cloudflareContact={cloudflareContact} />
+      <SwitchLang lang="en" cloudflareContact={cloudflareContact} />
     </>
   )
 }
 
-const SwitchLang = ({ lang }: { lang: 'ja' | 'en' }) => {
+const SwitchLang = ({
+  lang,
+  cloudflareContact,
+}: {
+  lang: 'ja' | 'en'
+  cloudflareContact: boolean
+}) => {
   const { tb } = useTranslation('common')
   return (
     <Wrapper>
@@ -31,14 +37,18 @@ const SwitchLang = ({ lang }: { lang: 'ja' | 'en' }) => {
       </div>
       <div>
         <h2>{tb('Contact Form')[lang]}</h2>
-        <P>{tb('Contact Form P1')[lang]}</P>
+        <P>{tb(cloudflareContact ? 'Contact Form Cloudflare' : 'Contact Form P1')[lang]}</P>
         <P>
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://formspree.io/legal/privacy-policy/"
+            href={
+              cloudflareContact
+                ? 'https://www.cloudflare.com/privacypolicy/'
+                : 'https://formspree.io/legal/privacy-policy/'
+            }
           >
-            Formspree Privacy Policy
+            {cloudflareContact ? 'Cloudflare Privacy Policy' : 'Formspree Privacy Policy'}
           </a>
         </P>
       </div>

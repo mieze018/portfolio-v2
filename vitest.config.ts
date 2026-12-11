@@ -53,7 +53,11 @@ export default defineConfig({
           name: 'unit',
           environment: 'happy-dom',
           globals: true,
-          include: ['libs/**/*.test.{ts,tsx}', 'libs/**/*.spec.{ts,tsx}'],
+          include: [
+            'libs/**/*.test.{ts,tsx}',
+            'libs/**/*.spec.{ts,tsx}',
+            'src/worker/**/*.spec.ts',
+          ],
           exclude: ['node_modules', 'dist', 'tests'],
         },
       },

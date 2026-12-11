@@ -188,3 +188,11 @@ GitHub Actionsの実データビルドも利用できる。ただし現在のワ
 
 この変更は Cloudflare プロジェクトの作成、デプロイ、DNS変更を実行しない。
 投稿更新のビルド起動方法は既存運用を確認して接続する。手動デプロイでも同じページ生成が動く。
+
+## Cloudflare で問い合わせを受け付ける
+
+プレビューで検証する場合は、Email Sending に送信用サブドメインを登録し、通知先を確認済み宛先に追加する。Turnstile のウィジェットにプレビューのホスト名を登録する。
+
+Wrangler 設定の `send_email` に `name: "CONTACT_EMAIL"` と `destination_address` を指定し、送信先を確認済みの通知先に制限する。Worker の実行時に `CONTACT_FROM` と `CONTACT_TO` を設定し、`TURNSTILE_SECRET_KEY` をシークレットとして登録する。プレビューのビルド変数に `PUBLIC_TURNSTILE_SITE_KEY` を設定して再ビルドする。
+
+プレビューで問い合わせを送信し、メールの着信と返信先を確認してから本番でも有効にする。

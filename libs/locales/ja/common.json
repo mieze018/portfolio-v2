@@ -20,6 +20,7 @@
   "Other Disclosures": "個人情報の第三者開示",
   "Other Disclosures P1": "取得した個人情報は適切に管理し、正当な理由がある場合を除き第三者に提供することはありません。",
   "Contact Form": "お問合せフォーム",
+  "Contact Form Cloudflare": "当サイトでは、お問い合わせフォームの認証と送信にCloudflareを利用しています。",
   "Contact Form P1": "当サイトでは、お問い合わせフォームにFormspreeを利用しています。",
   "Access Analysis": "アクセス解析",
   "Access Analysis P1": "当サイトでは、サイトの分析と改善のためにGoogleが提供している「Google アナリティクス」を利用しています。",

@@ -46,6 +46,7 @@ const pageContent = {
       : { prizes: [], workExperience: [], workExperienceGenre: [], events: [] },
   contact: pathname === '/contact' ? content.contact : { workAcceptanceStatus: { properties: {} } },
 } as portfolioContentType
+const turnstileSiteKey = preview ? undefined : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 const formId = preview
   ? ''
   : import.meta.env.PUBLIC_FORM_ID ||
@@ -54,5 +55,5 @@ const formId = preview
     ''
 ---
 <Document pathname={pathname} preview={preview}>
-  <Portfolio pathname={pathname} content={pageContent} postId={postId} formId={formId} transition:persist="portfolio" client:load />
+  <Portfolio pathname={pathname} content={pageContent} postId={postId} formId={formId} turnstileSiteKey={turnstileSiteKey} transition:persist="portfolio" client:load />
 </Document>
