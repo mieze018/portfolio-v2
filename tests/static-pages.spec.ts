@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { Window } from 'happy-dom'
 
-test('全ページを直アクセスでき、プレビューは検索対象にしない', async ({ page }) => {
+test('各ルートのHTMLを直接配信し、プレビューを検索対象にしない', async ({ request }) => {
   for (const path of [
     '/',
     '/works',
@@ -11,17 +12,27 @@ test('全ページを直アクセスでき、プレビューは検索対象に�
     '/posts/10001',
     '/posts/10002',
   ]) {
-    const response = await page.goto(path)
-    expect(response?.status()).toBe(200)
-    await expect(page.getByRole('heading', { name: 'mieze illustration' })).toBeVisible()
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      'content',
-      'noindex, nofollow'
-    )
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      `https://www.mieze018.net${path === '/' ? '/' : path}`
-    )
+    const response = await request.get(path, { maxRedirects: 0 })
+    expect(response.status()).toBe(200)
+    const window = new Window({
+      settings: {
+        disableJavaScriptEvaluation: true,
+        disableJavaScriptFileLoading: true,
+        disableCSSFileLoading: true,
+      },
+    })
+    try {
+      const document = new window.DOMParser().parseFromString(await response.text(), 'text/html')
+      expect(document.querySelector('h1')?.textContent).toContain('mieze illustration')
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+        'noindex, nofollow'
+      )
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+        `https://www.mieze018.net${path}`
+      )
+    } finally {
+      await window.happyDOM.close()
+    }
   }
 })
 

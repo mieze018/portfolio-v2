@@ -84,8 +84,7 @@ pnpm lat:check
 - ページ遷移、現在地表示、コンテンツ位置、ブラウザバック
 - JavaScript 無効時の静的表示とリンク、404からの移動
 
-CI の `astro.yml` で型チェックと上記E2Eを実行する。既存の Cypress も fixture ビルドを
-使うように変更しており、外部APIの認証情報や Cypress Cloud の記録キーを必要としない。
+CI の `astro.yml` で型チェックと上記E2Eを実行する。fixture ビルドは外部APIの認証情報を必要としない。
 実データのビルド、実際のTumblr画像、Formspree送信、GA送信は本物の設定で別途確認する。
 
 ### PR の見た目の検証

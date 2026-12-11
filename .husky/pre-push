@@ -7,7 +7,6 @@ pnpm lat:check
 # Why: 未使用 export / ファイル / 依存パッケージを可視化する（|| true で非ブロッキング）
 #      現時点で既存の指摘が残っているため push をブロックしない。全件解消後に || true を外す。
 pnpm unused || true
-# pnpm cy:test
 
 # Why: push時の自動アップグレードはパッケージの意図しない升級を招くため無効化
 # Alternative: 依存関係の更新はrenovate/dependabotまたは手動で管理する
