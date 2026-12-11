@@ -109,3 +109,18 @@ test('トップの Works は本文が消えてから作品一覧の先頭へ移�
   await expect(page.locator('section.relative').first()).toHaveCSS('opacity', '1')
   await expect(page).toHaveURL('/')
 })
+
+test('Works をスクロールした位置から About に移ると本文の先頭を表示する', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+  await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }))
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+
+  await page.getByTestId('nav-link-/about').first().click()
+  await expect(page).toHaveURL('/about')
+  const contents = page.locator('section.relative').filter({ hasText: 'Migration preview book' })
+  await expect(contents).toHaveCSS('opacity', '1')
+  await expect
+    .poll(() => contents.evaluate((section) => Math.abs(section.getBoundingClientRect().top)))
+    .toBeLessThan(50)
+})

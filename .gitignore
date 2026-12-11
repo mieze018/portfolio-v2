@@ -47,8 +47,6 @@ build-storybook.log
 
 .vercel
 .env
-cypress/screenshots/*
-cypress/videos/*
 
 *storybook.log
 /storybook-static

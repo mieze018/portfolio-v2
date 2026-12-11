@@ -54,7 +54,7 @@ export default defineConfig({
           environment: 'happy-dom',
           globals: true,
           include: ['libs/**/*.test.{ts,tsx}', 'libs/**/*.spec.{ts,tsx}'],
-          exclude: ['node_modules', 'dist', 'cypress', 'tests'],
+          exclude: ['node_modules', 'dist', 'tests'],
         },
       },
       // --- Storybook テスト (Playwright browser) ---

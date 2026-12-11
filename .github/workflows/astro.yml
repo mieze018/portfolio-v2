@@ -24,7 +24,6 @@ jobs:
       image: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.version }}-noble
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
-      CYPRESS_INSTALL_BINARY: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6.1.1
@@ -61,7 +60,6 @@ jobs:
       image: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.version }}-noble
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
-      CYPRESS_INSTALL_BINARY: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6.1.1

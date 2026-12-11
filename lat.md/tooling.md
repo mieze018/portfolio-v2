@@ -73,7 +73,6 @@ v0.11.0 時点で `buildFileIndex` がパスを `/` のみで分割するため�
 - `pnpm test:unit` — Vitest unit tests のみ（happy-dom 環境）
 - `pnpm test:storybook` — Storybook addon-vitest（Playwright 経由）
   アドオンが Storybook の preview 設定とアノテーションをテストへ自動適用する。
-- `pnpm cy:test` — Cypress E2E
 
 Vitest の unit テストは `happy-dom`（jsdom ではなく）を使用。
 
@@ -112,7 +111,6 @@ GitHub Actions で以下のワークフローを実行。Node.js は [.node-vers
 - **lint**: Biome check + lat check + Knip（PR ごと）
 - **test**: Vitest + カバレッジ（PR ごと）
 - **chromatic**: Visual Regression（PR ごと）
-- **cypress**: E2E テスト（PR ごと）
 - **Record Cloudflare deployment**: Workers Builds の完了結果を同じコミットの GitHub Deployment に記録する。本番は `Production`、各ブランチは `Preview` に表示する。成功した Worker Preview は公開 URL、各ビルドは Cloudflare のログにリンクする。
   既に完了したビルドは Actions の「Run workflow」で GitHub のチェックラン ID（Cloudflare の Build ID とは別）を指定すれば記録できる。再実行しても同じ Deployment を使う。
 
@@ -120,14 +118,14 @@ GitHub Actions で以下のワークフローを実行。Node.js は [.node-vers
 
 - `pnpm dev:fixtures` / `pnpm build:fixtures` — 認証不要の明示的な検証モード。バナーと noindex 付き。
 - `pnpm dev` / `pnpm build` — 実データ。NOTION_TOKEN / TUMBLR_API_KEY をビルド環境へ設定する。
-- `pnpm typecheck` — Astro / React / テストの型チェック。Cypress のグローバル型は除外する。
+- `pnpm typecheck` — Astro / React / テストの型チェック。
 - `pnpm test:e2e` — fixture ビルドを起動し、[[playwright.config.ts]] の設定に従ってブラウザで画面の動作を検証する。
   Contact のフッターから Works に戻る際は、フェード後の作品一覧の表示位置も確認する。
 - `pnpm preview` — Astroによるdistのローカル検証。
 - ビルド後の `pnpm exec wrangler dev --local` でWorkersの配信経路を確認する。
 - [wrangler.jsonc](../wrangler.jsonc) で末尾スラッシュなしのURLとカスタム404を維持する。
 - `pnpm exec wrangler preview` はブランチのプレビューへ配信する。`wrangler deploy` は本番向け。
-- CI `astro.yml` — 型チェック、Storybook のブラウザテスト、Playwright。Cypress も fixture モードで実行する。
+- CI `astro.yml` — 型チェック、Storybook のブラウザテスト、Playwright。
 - 同一リポジトリの PR は `real-content` ジョブで GitHub シークレットを利用して実データをビルドする。
   認証情報はビルドステップだけに渡し、fork / Dependabot ではこのジョブを実行しない。
 - `playwright.real.config.ts` は生成済みの実データ全ルートを PC / モバイルで確認する。

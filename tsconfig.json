@@ -9,12 +9,5 @@
     "types": ["astro/client", "vite/client", "node", "vitest/globals"]
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "storybook-static",
-    "cypress",
-    "cypress.config.ts",
-    "graphify-out"
-  ]
+  "exclude": ["node_modules", "dist", "storybook-static", "graphify-out"]
 }
