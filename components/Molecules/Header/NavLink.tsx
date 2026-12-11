@@ -18,6 +18,35 @@ const spanVariants = cva(
   }
 )
 
+const worksFadeId = 'works-navigation-fade'
+
+const fadeToWorks = async (section: HTMLElement) => {
+  if (section.getAnimations().some((animation) => animation.id === worksFadeId)) return
+
+  const fadeOut = section.animate([{ opacity: 1 }, { opacity: 0 }], {
+    id: worksFadeId,
+    duration: 200,
+    easing: 'ease-in',
+    fill: 'forwards',
+  })
+
+  try {
+    await fadeOut.finished
+    if (!section.isConnected) return
+
+    section.scrollIntoView({ behavior: 'instant' })
+    const fadeIn = section.animate([{ opacity: 0 }, { opacity: 1 }], {
+      id: worksFadeId,
+      duration: 400,
+      easing: 'ease-out',
+    })
+    fadeOut.cancel()
+    await fadeIn.finished
+  } finally {
+    fadeOut.cancel()
+  }
+}
+
 export const NavLinks = ({
   routes,
 }: {
@@ -49,8 +78,16 @@ export const NavLinks = ({
               ) {
                 event.preventDefault()
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                const smooth = route.pathname === '/' && !reduceMotion
-                contentsWrapper?.scrollIntoView(smooth ? { behavior: 'smooth' } : undefined)
+                if (!contentsWrapper) return
+                if (route.pathname === '/' && !reduceMotion) {
+                  void fadeToWorks(contentsWrapper).catch((error) => {
+                    if (!(error instanceof DOMException && error.name === 'AbortError')) {
+                      console.error(error)
+                    }
+                  })
+                } else {
+                  contentsWrapper.scrollIntoView({ behavior: 'instant' })
+                }
               }
             }}
             data-testid={`nav-link-${route.pathname}`}

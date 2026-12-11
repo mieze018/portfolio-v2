@@ -268,3 +268,27 @@ test('遷移先の本文が途中の透明度を経て表示される', async ({
   expect(sawFadeIn).toBe(true)
   await expect(page.locator('section.relative').first()).toHaveCSS('opacity', '1')
 })
+
+test('トップの Works は本文が消えてから作品一覧の先頭へ移動する', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '')
+  const opacityAtScroll = await page.evaluate(async () => {
+    const works = document.querySelector<HTMLAnchorElement>('a[data-testid="nav-link-/"]')
+    const section = document.querySelector<HTMLElement>('section.relative')
+    if (!works || !section) throw new Error('Works navigation or content was not found')
+
+    return new Promise<string>((resolve, reject) => {
+      const scroll = section.scrollIntoView.bind(section)
+      const timeout = setTimeout(() => reject(new Error('Works did not scroll')), 3000)
+      section.scrollIntoView = (options) => {
+        clearTimeout(timeout)
+        resolve(getComputedStyle(section).opacity)
+        scroll(options)
+      }
+      works.click()
+    })
+  })
+  expect(opacityAtScroll).toBe('0')
+  await expect(page.locator('section.relative').first()).toHaveCSS('opacity', '1')
+  await expect(page).toHaveURL('/')
+})
