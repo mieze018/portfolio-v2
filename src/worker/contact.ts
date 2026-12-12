@@ -2,7 +2,7 @@ type ContactEnv = {
   ASSETS: { fetch(request: Request): Promise<Response> }
   CONTACT_EMAIL?: {
     send(message: {
-      from: string
+      from: { email: string; name: string }
       to: string
       replyTo: string
       subject: string
@@ -83,7 +83,7 @@ export default {
         return new Response(null, { status: 403 })
 
       await CONTACT_EMAIL.send({
-        from: CONTACT_FROM,
+        from: { email: CONTACT_FROM, name: 'mieze illustration お問い合わせ' },
         to: CONTACT_TO,
         replyTo: email,
         subject: 'Portfolio contact',
