@@ -39,7 +39,6 @@
     "@astrojs/react": "^7.1.9",
     "@fontsource-variable/eb-garamond": "^5.3.1",
     "@fontsource-variable/noto-serif-jp": "^5.3.2",
-    "@formspree/react": "^3.0.0",
     "@headlessui/react": "^2.2.10",
     "@notionhq/client": "^5.34.0",
     "@radix-ui/react-label": "^2.1.20",
