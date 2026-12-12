@@ -10,26 +10,5 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "vars": {
-    "CONTACT_FROM": "no-reply@contact.mieze018.net",
-    "CONTACT_TO": "mieze@mieze018.net"
-  },
-  "send_email": [
-    {
-      "name": "CONTACT_EMAIL",
-      "destination_address": "mieze@mieze018.net"
-    }
-  ],
-  "previews": {
-    "vars": {
-      "CONTACT_FROM": "no-reply@contact.mieze018.net",
-      "CONTACT_TO": "mieze@mieze018.net"
-    },
-    "send_email": [
-      {
-        "name": "CONTACT_EMAIL",
-        "destination_address": "mieze@mieze018.net"
-      }
-    ]
-  }
+  "previews": {}
 }

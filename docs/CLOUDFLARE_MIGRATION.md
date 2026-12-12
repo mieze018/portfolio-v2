@@ -193,6 +193,6 @@ GitHub Actionsの実データビルドも利用できる。ただし現在のワ
 
 プレビューで検証する場合は、Email Sending に送信用サブドメインを登録し、通知先を確認済み宛先に追加する。Turnstile のウィジェットにプレビューのホスト名を登録する。
 
-Wrangler 設定の `send_email` に `name: "CONTACT_EMAIL"` と `destination_address` を指定し、送信先を確認済みの通知先に制限する。Worker の実行時に `CONTACT_FROM` と `CONTACT_TO` を設定し、`TURNSTILE_SECRET_KEY` をシークレットとして登録する。プレビューのビルド変数に `PUBLIC_TURNSTILE_SITE_KEY` を設定して再ビルドする。
+Workers Builds の本番とプレビューで、公開アドレス `PUBLIC_CONTACT_EMAIL`、送信元 `CONTACT_FROM`、確認済み通知先 `CONTACT_TO`、`PUBLIC_TURNSTILE_SITE_KEY` を設定する。`TURNSTILE_SECRET_KEY` は Worker のシークレットに登録する。`pnpm run build` は Workers Builds 内で `CONTACT_EMAIL` の送信先を `CONTACT_TO` に固定し、Worker の実行時変数も生成する。変数を変更したら再ビルドする。
 
 プレビューで問い合わせを送信し、メールの着信と返信先を確認してから本番でも有効にする。
