@@ -51,6 +51,19 @@ const SwitchLang = ({
             {cloudflareContact ? 'Cloudflare Privacy Policy' : 'Formspree Privacy Policy'}
           </a>
         </P>
+        {cloudflareContact && (
+          <P>
+            <a
+              href="https://www.cloudflare.com/turnstile-privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lang === 'ja'
+                ? 'Cloudflare Turnstile プライバシー付録'
+                : 'Cloudflare Turnstile Privacy Addendum'}
+            </a>
+          </P>
+        )}
       </div>
       <div>
         <h2>{tb('Access Analysis')[lang]}</h2>
