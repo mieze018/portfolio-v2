@@ -19,8 +19,6 @@ export const Default: Story = {
     state: {
       succeeded: false,
       submitting: false,
-      errors: null,
-      result: null,
     },
     handleSubmit: noop,
     formFields: defaultFormFields,
@@ -33,8 +31,6 @@ export const Succeeded: Story = {
     state: {
       succeeded: true,
       submitting: false,
-      errors: null,
-      result: null,
     },
     handleSubmit: noop,
     formFields: defaultFormFields,
@@ -47,8 +43,6 @@ export const Submitting: Story = {
     state: {
       succeeded: false,
       submitting: true,
-      errors: null,
-      result: null,
     },
     handleSubmit: noop,
     formFields: defaultFormFields,
@@ -61,8 +55,6 @@ export const WithAllFieldTypes: Story = {
     state: {
       succeeded: false,
       submitting: false,
-      errors: null,
-      result: null,
     },
     handleSubmit: noop,
     formFields: [

@@ -35,8 +35,6 @@ export const useCloudflareContact = (siteKey: string) => {
   const [state, setState] = useState({
     submitting: false,
     succeeded: false,
-    errors: null,
-    result: null,
   })
   const [error, setError] = useState('')
 

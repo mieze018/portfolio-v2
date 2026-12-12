@@ -4,22 +4,16 @@ import { useTranslation } from 'libs/useTranslation'
 const Wrapper = tw('div', cva('px-5 max-w-(--breakpoint-md) m-auto grid gap-y-4 text-xs mb-20'))
 const P = tw('p', cva(''))
 
-export const PrivacyPolicy = ({ cloudflareContact = false }: { cloudflareContact?: boolean }) => {
+export const PrivacyPolicy = () => {
   return (
     <>
-      <SwitchLang lang="ja" cloudflareContact={cloudflareContact} />
-      <SwitchLang lang="en" cloudflareContact={cloudflareContact} />
+      <SwitchLang lang="ja" />
+      <SwitchLang lang="en" />
     </>
   )
 }
 
-const SwitchLang = ({
-  lang,
-  cloudflareContact,
-}: {
-  lang: 'ja' | 'en'
-  cloudflareContact: boolean
-}) => {
+const SwitchLang = ({ lang }: { lang: 'ja' | 'en' }) => {
   const { tb } = useTranslation('common')
   return (
     <Wrapper>
@@ -37,33 +31,27 @@ const SwitchLang = ({
       </div>
       <div>
         <h2>{tb('Contact Form')[lang]}</h2>
-        <P>{tb(cloudflareContact ? 'Contact Form Cloudflare' : 'Contact Form P1')[lang]}</P>
+        <P>{tb('Contact Form Cloudflare')[lang]}</P>
         <P>
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href={
-              cloudflareContact
-                ? 'https://www.cloudflare.com/privacypolicy/'
-                : 'https://formspree.io/legal/privacy-policy/'
-            }
+            href="https://www.cloudflare.com/privacypolicy/"
           >
-            {cloudflareContact ? 'Cloudflare Privacy Policy' : 'Formspree Privacy Policy'}
+            Cloudflare Privacy Policy
           </a>
         </P>
-        {cloudflareContact && (
-          <P>
-            <a
-              href="https://www.cloudflare.com/turnstile-privacy-policy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {lang === 'ja'
-                ? 'Cloudflare Turnstile プライバシー付録'
-                : 'Cloudflare Turnstile Privacy Addendum'}
-            </a>
-          </P>
-        )}
+        <P>
+          <a
+            href="https://www.cloudflare.com/turnstile-privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {lang === 'ja'
+              ? 'Cloudflare Turnstile プライバシー付録'
+              : 'Cloudflare Turnstile Privacy Addendum'}
+          </a>
+        </P>
       </div>
       <div>
         <h2>{tb('Access Analysis')[lang]}</h2>

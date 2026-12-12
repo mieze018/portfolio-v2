@@ -8,7 +8,7 @@ import * as ContactFormStories from './ContactForm.stories'
 
 お問い合わせフォームのコンポーネント。
 
-Formspreeを使用。
+送信とTurnstile認証は呼び出し元で行い、送信状態とエラーを表示する。
 
 ## Props
 
@@ -18,5 +18,5 @@ Formspreeを使用。
 
 環境変数での設定項目：
 
-- `PUBLIC_FORM_ID`: FormspreeフォームID
+- `PUBLIC_TURNSTILE_SITE_KEY`: Turnstileの公開サイトキー
 未設定時はフォームを表示せず、メールでのお問い合わせを案内する。
