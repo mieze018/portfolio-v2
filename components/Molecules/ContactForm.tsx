@@ -108,7 +108,7 @@ export const ContactForm = ({
               name={name}
               placeholder={placeholder}
               required={required}
-              className="w-full p-2 border rounded-md border-Azure"
+              className="w-full p-2 border rounded-md border-Azure bg-white/80"
               onChange={onChange}
             />
             <ValidationError prefix={label} field={name} errors={state.errors} />

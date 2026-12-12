@@ -46,10 +46,10 @@ it('sends verified messages only to the configured recipient', async () => {
     204
   )
   expect(send).toHaveBeenCalledWith({
-    from: { email: 'contact@example.com', name: 'mieze illustration お問い合わせ' },
+    from: 'contact@example.com',
     to: 'owner@example.com',
     replyTo: 'visitor@example.com',
-    subject: 'Portfolio contact',
+    subject: 'mieze illustration お問い合わせ',
     text: 'Hello',
   })
 })
