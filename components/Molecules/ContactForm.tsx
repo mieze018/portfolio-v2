@@ -2,6 +2,7 @@ import { type useForm, ValidationError } from '@formspree/react'
 import { Center } from 'components/Atoms/Center'
 import { LabelText } from 'components/Atoms/LabelText'
 import { PrimaryButton } from 'components/Atoms/PrimaryButton'
+import { TextInput } from 'components/Atoms/TextInput'
 import { Textarea } from 'components/Atoms/Textarea'
 import { cva, tw } from 'libs/component-factory'
 import { useTranslation } from 'libs/useTranslation'
@@ -102,13 +103,12 @@ export const ContactForm = ({
               {label}
               {required && <RequiredMark />}
             </Label>
-            <input
+            <TextInput
               id={name}
               type={type}
               name={name}
               placeholder={placeholder}
               required={required}
-              className="w-full p-2 border rounded-md border-Azure bg-white/80"
               onChange={onChange}
             />
             <ValidationError prefix={label} field={name} errors={state.errors} />
