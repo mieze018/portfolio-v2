@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import TextareaAutosize, { type TextareaAutosizeProps } from 'react-textarea-autosize'
 
 const textareaVariants = cva(
-  'w-full h-32 p-2 border rounded resize-none border-Azure outline-AliceBlue bg-white/80'
+  'w-full h-32 p-2 border rounded resize-none border-Azure outline-AliceBlue bg-white/42'
 )
 
 type RefLike<T> = ((instance: T | null) => void) | { current: T | null } | null
