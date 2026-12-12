@@ -79,12 +79,12 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
-    "chromatic": "^18.17.0",
+    "chromatic": "^18.18.0",
     "cspell": "latest",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
-    "knip": "^6.53.0",
+    "knip": "^6.54.0",
     "lint-staged": "^17.7.0",
     "postcss": "^8.5.34",
     "storybook": "^11.0.3",
@@ -95,7 +95,7 @@
     "typescript": "^6.0.3",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.172.1"
   },
   "packageManager": "pnpm@12.26.0",
   "lint-staged": {
