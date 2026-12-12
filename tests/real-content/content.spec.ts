@@ -13,9 +13,8 @@ const routes = ['/', '/works', '/client_works', '/about', '/contact', '/privacy_
 test.beforeEach(async ({ page }) => {
   // Why: 表示・操作の確認だけを行い、計測とフォームの外部通信を発生させない。
   await page.route('**/api/contact', (route) => route.abort())
-  await page.route(
-    /https:\/\/(.*\.)?(google-analytics\.com|googletagmanager\.com|formspree\.io)\//,
-    (route) => route.abort()
+  await page.route(/https:\/\/(.*\.)?(google-analytics\.com|googletagmanager\.com)\//, (route) =>
+    route.abort()
   )
 })
 

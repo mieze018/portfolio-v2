@@ -1,4 +1,3 @@
-import { type useForm, ValidationError } from '@formspree/react'
 import { Center } from 'components/Atoms/Center'
 import { LabelText } from 'components/Atoms/LabelText'
 import { PrimaryButton } from 'components/Atoms/PrimaryButton'
@@ -23,8 +22,7 @@ export type formFieldType = {
   onChange?: () => void
 }
 
-// Why: @formspree/react が FormState 型を export しないため、useForm の戻り値から抽出する
-export type formStateType = ReturnType<typeof useForm>[0]
+type formStateType = { submitting: boolean; succeeded: boolean }
 
 export type contactFormType = {
   state: formStateType
@@ -37,7 +35,7 @@ export type contactFormType = {
 /**
  * フォーム表示のプレゼンテーショナルコンポーネント
  *
- * Why: useForm（データ取得/状態管理）は呼び出し元（ContactContent）が担い、
+ * Why: 送信と状態管理は呼び出し元（ContactContent）が担い、
  * このコンポーネントは受け取った state を表示するだけに専念する。
  * これにより Storybook から state.succeeded 等の分岐を自由にテストできる。
  */
@@ -74,7 +72,6 @@ export const ContactForm = ({
                 required={required}
                 onChange={onChange}
               />
-              <ValidationError prefix={label} field={name} errors={state.errors} />
             </div>
           )
         if (type === 'checkbox')
@@ -94,7 +91,6 @@ export const ContactForm = ({
                 <LabelText>{label}</LabelText>
                 {required && <RequiredMark />}
               </Label>
-              <ValidationError prefix={label} field={name} errors={state.errors} />
             </div>
           )
         return (
@@ -111,7 +107,6 @@ export const ContactForm = ({
               required={required}
               onChange={onChange}
             />
-            <ValidationError prefix={label} field={name} errors={state.errors} />
           </div>
         )
       })}

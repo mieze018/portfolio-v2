@@ -31,7 +31,7 @@ export const Default: Story = {
     fallbackData: {
       workAcceptanceStatus: mockWorkAcceptanceStatus,
     },
-    formId: 'dummy-form-id-for-storybook',
+    turnstileSiteKey: 'storybook',
   },
 }
 
@@ -40,4 +40,8 @@ export const Mobile: Story = {
   globals: {
     viewport: { value: 'mobile1', isRotated: false },
   },
+}
+
+export const EmailOnly: Story = {
+  args: { fallbackData: { workAcceptanceStatus: mockWorkAcceptanceStatus } },
 }

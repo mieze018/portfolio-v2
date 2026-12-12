@@ -38,11 +38,11 @@ pnpm preview
 | ---------------------------- | ----------------------------------------------------------------------------- |
 | `NOTION_TOKEN`               | ビルド専用の認証情報。`libs/notionDB.ts` の DB / ページへのアクセス権限が必要 |
 | `TUMBLR_API_KEY`             | ビルド専用。mieze018.tumblr.com の投稿取得                                    |
-| `PUBLIC_FORM_ID`             | 公開可能な Formspree のフォーム ID。未設定時はメールアドレスを表示            |
+| `PUBLIC_TURNSTILE_SITE_KEY`  | Turnstile の公開サイトキー。未設定時はメールでの問い合わせを案内              |
 | `PUBLIC_GOOGLE_ANALYTICS_ID` | 公開可能な GA の測定 ID。未設定時は計測スクリプトを出力しない                 |
 
 移行期間中は、既存の `NEXT_PUBLIC_NOTION_TOKEN`、`NEXT_PUBLIC_api_Key`、
-`NEXT_PUBLIC_FORM`、`NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` も対応する値の代替として読み取る。
+`NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` も対応する値の代替として読み取る。
 新しい名前を優先する。Notion / Tumblr の認証情報はサーバーのビルド処理だけで読み取り、
 React には取得済みの表示データだけを渡す。`PUBLIC_` で始まる名前へ認証情報を入れない。
 
@@ -85,7 +85,7 @@ pnpm lat:check
 - JavaScript 無効時の静的表示とリンク、404からの移動
 
 CI の `astro.yml` で型チェックと上記E2Eを実行する。fixture ビルドは外部APIの認証情報を必要としない。
-実データのビルド、実際のTumblr画像、Formspree送信、GA送信は本物の設定で別途確認する。
+実データのビルド、実際のTumblr画像、Cloudflare経由の問い合わせ送信、GA送信は本物の設定で別途確認する。
 
 ### PR の見た目の検証
 

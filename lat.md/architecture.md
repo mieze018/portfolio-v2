@@ -63,4 +63,4 @@ fixtures モードだけ [[libs/test/fixtureContent.ts]] を使う。本番でAP
 
 ## Contact
 
-問い合わせは、Turnstileのサイトキーを設定した環境で [[src/worker/contact.ts]] に送信する。Workerは認証を検証し、設定済みの宛先へ通知する。サイトキーが空の場合は既存のFormspreeを使用する。
+問い合わせは、Turnstileのサイトキーを設定した環境で [[src/worker/contact.ts]] に送信する。Workerは認証を検証し、設定済みの宛先へ通知する。サイトキーが空の場合はフォームを表示せず、メールでの問い合わせを案内する。

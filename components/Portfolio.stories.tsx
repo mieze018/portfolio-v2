@@ -5,7 +5,7 @@ import { Portfolio } from './Portfolio'
 // Why: 部品単体では見逃すページ構成を、固定データで PC・モバイル両方の VRT に含める。
 const meta: Meta<typeof Portfolio> = {
   component: Portfolio,
-  args: { content: fixtureContent, formId: '' },
+  args: { content: fixtureContent },
   parameters: {
     layout: 'fullscreen',
     chromatic: { viewports: [375, 1280], delay: 1000 },

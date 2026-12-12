@@ -20,6 +20,9 @@ const config: StorybookConfig = {
     config.resolve ??= {}
     config.resolve.alias = {
       ...(config.resolve.alias ?? {}),
+      'libs/hooks/useCloudflareContact': fileURLToPath(
+        new URL('./useCloudflareContact.mock.ts', import.meta.url)
+      ),
       libs: fileURLToPath(new URL('../libs', import.meta.url)),
       components: fileURLToPath(new URL('../components', import.meta.url)),
     }

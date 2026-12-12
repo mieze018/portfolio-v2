@@ -1,8 +1,6 @@
-import { useForm } from '@formspree/react'
 import { Center } from 'components/Atoms/Center'
 import { LabelText } from 'components/Atoms/LabelText'
 import { Separator } from 'components/Atoms/Separator'
-import type { formFieldType } from 'components/Molecules/ContactForm'
 import { ContactForm } from 'components/Molecules/ContactForm'
 import { cva, tw } from 'libs/component-factory'
 import type { contactDataType } from 'libs/contentTypes'
@@ -34,36 +32,17 @@ const IconWrapper = tw(
   cva('py-4 text-xl md:leading-7 m-auto flex items-center justify-center')
 )
 
-const FormspreeContactForm = ({ formId, fields }: { formId: string; fields: formFieldType[] }) => {
-  const [state, handleSubmit] = useForm(formId)
-  return <ContactForm state={state} handleSubmit={handleSubmit} formFields={fields} />
-}
+type ContactProps = contactDataType & { turnstileSiteKey?: string }
 
-const CloudflareContactForm = ({
-  siteKey,
-  fields,
-}: {
-  siteKey: string
-  fields: formFieldType[]
-}) => {
-  const { state, error, handleSubmit, container } = useCloudflareContact(siteKey)
-  return (
-    <ContactForm
-      state={state}
-      error={error}
-      handleSubmit={handleSubmit}
-      formFields={[{ label: 'Email', type: 'email', name: 'email', required: true }, ...fields]}
-      verification={<div ref={container} />}
-    />
-  )
-}
-
-type ContactProps = contactDataType & { formId: string; turnstileSiteKey?: string }
-
-const ActiveContactContent = ({ fallbackData, formId, turnstileSiteKey }: ContactProps) => {
+const ActiveContactContent = ({
+  fallbackData,
+  turnstileSiteKey,
+}: contactDataType & { turnstileSiteKey: string }) => {
   const { workAcceptanceStatus } = fallbackData
   const { tb } = useTranslation('common')
+  const { state, error, handleSubmit, container } = useCloudflareContact(turnstileSiteKey)
   const formFields = [
+    { label: 'Email', type: 'email', name: 'email', required: true },
     { label: tb('messageLabel').en, type: 'textarea', name: 'message', required: true },
   ]
 
@@ -100,18 +79,20 @@ const ActiveContactContent = ({ fallbackData, formId, turnstileSiteKey }: Contac
             <IoMdPaperPlane />
           </LabelText>
         </IconWrapper>
-        {turnstileSiteKey ? (
-          <CloudflareContactForm siteKey={turnstileSiteKey} fields={formFields} />
-        ) : (
-          <FormspreeContactForm formId={formId} fields={formFields} />
-        )}
+        <ContactForm
+          state={state}
+          error={error}
+          handleSubmit={handleSubmit}
+          formFields={formFields}
+          verification={<div ref={container} />}
+        />
       </div>
     </Wrapper>
   )
 }
 
 export const ContactContent = (props: ContactProps) => {
-  if (!props.formId && !props.turnstileSiteKey) {
+  if (!props.turnstileSiteKey) {
     return (
       <Wrapper>
         <p>
@@ -131,5 +112,10 @@ export const ContactContent = (props: ContactProps) => {
       </Wrapper>
     )
   }
-  return <ActiveContactContent {...props} />
+  return (
+    <ActiveContactContent
+      fallbackData={props.fallbackData}
+      turnstileSiteKey={props.turnstileSiteKey}
+    />
+  )
 }
