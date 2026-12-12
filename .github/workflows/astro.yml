@@ -1,9 +1,13 @@
-name: Astro migration
-on: [ push, pull_request ]
+name: Site Checks
+on:
+  push:
+    branches: [master]
+  pull_request:
 permissions:
   contents: read
 jobs:
   get-playwright-version:
+    name: Playwright Version
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.pw.outputs.version }}
@@ -15,6 +19,7 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
   real-content:
+    name: Preview E2E
     needs: get-playwright-version
     permissions:
       contents: read
@@ -101,6 +106,7 @@ jobs:
           retention-days: 7
 
   static-site:
+    name: Typecheck, Storybook & E2E
     needs: get-playwright-version
     runs-on: ubuntu-24.04
     container:
