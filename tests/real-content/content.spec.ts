@@ -1,13 +1,18 @@
 import { readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
-const posts = readdirSync('dist/posts', { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => `/posts/${entry.name}`)
+const postIds: string[] = process.env.PREVIEW_URL
+  ? JSON.parse(process.env.PREVIEW_POST_IDS || '[]')
+  : readdirSync('dist/posts', { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+if (!postIds.length) throw new Error('No posts to test')
+const posts = postIds.map((id) => `/posts/${id}`)
 const routes = ['/', '/works', '/client_works', '/about', '/contact', '/privacy_policy', ...posts]
 
 test.beforeEach(async ({ page }) => {
   // Why: 表示・操作の確認だけを行い、計測とフォームの外部通信を発生させない。
+  await page.route('**/api/contact', (route) => route.abort())
   await page.route(
     /https:\/\/(.*\.)?(google-analytics\.com|googletagmanager\.com|formspree\.io)\//,
     (route) => route.abort()

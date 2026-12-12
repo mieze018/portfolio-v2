@@ -15,6 +15,8 @@ const config: StorybookConfig = {
   ],
   framework: { name: '@storybook/react-vite', options: {} },
   viteFinal: async (config) => {
+    config.define ??= {}
+    config.define['import.meta.env.PUBLIC_CONTACT_EMAIL'] = JSON.stringify('contact@example.com')
     config.resolve ??= {}
     config.resolve.alias = {
       ...(config.resolve.alias ?? {}),

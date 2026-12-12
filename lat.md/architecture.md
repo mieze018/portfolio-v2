@@ -55,3 +55,7 @@ GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes
 
 fixtures モードだけ [[libs/test/fixtureContent.ts]] を使う。本番でAPIが失敗したときは
 ビルドを止め、テストデータを自動で代用しない。セットアップは [[tooling]] を参照。
+
+## Contact
+
+問い合わせは、Turnstileのサイトキーを設定した環境で [[src/worker/contact.ts]] に送信する。Workerは認証を検証し、設定済みの宛先へ通知する。サイトキーが空の場合は既存のFormspreeを使用する。

@@ -3,6 +3,7 @@ import { Center } from 'components/Atoms/Center'
 import { LabelText } from 'components/Atoms/LabelText'
 import { PrimaryButton } from 'components/Atoms/PrimaryButton'
 import { Textarea } from 'components/Atoms/Textarea'
+import { TextInput } from 'components/Atoms/TextInput'
 import { cva, tw } from 'libs/component-factory'
 import { useTranslation } from 'libs/useTranslation'
 import type { FormEvent } from 'react'
@@ -29,6 +30,8 @@ export type contactFormType = {
   state: formStateType
   handleSubmit: (e: FormEvent<HTMLFormElement>) => void
   formFields: formFieldType[]
+  verification?: React.ReactNode
+  error?: string
 }
 
 /**
@@ -38,7 +41,13 @@ export type contactFormType = {
  * このコンポーネントは受け取った state を表示するだけに専念する。
  * これにより Storybook から state.succeeded 等の分岐を自由にテストできる。
  */
-export const ContactForm = ({ state, handleSubmit, formFields }: contactFormType) => {
+export const ContactForm = ({
+  state,
+  handleSubmit,
+  formFields,
+  verification,
+  error,
+}: contactFormType) => {
   const { tb } = useTranslation('common')
 
   if (state.succeeded)
@@ -94,19 +103,20 @@ export const ContactForm = ({ state, handleSubmit, formFields }: contactFormType
               {label}
               {required && <RequiredMark />}
             </Label>
-            <input
+            <TextInput
               id={name}
               type={type}
               name={name}
               placeholder={placeholder}
               required={required}
-              className="w-full p-2 border rounded-md border-Azure"
               onChange={onChange}
             />
             <ValidationError prefix={label} field={name} errors={state.errors} />
           </div>
         )
       })}
+      {verification}
+      {error && <p role="alert">{error}</p>}
       <PrimaryButton type="submit" disabled={state.submitting}>
         {tb('messageSend').en}
       </PrimaryButton>

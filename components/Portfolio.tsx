@@ -16,10 +16,17 @@ type portfolioPropsType = {
   content: portfolioContentType
   postId?: string
   formId?: string
+  turnstileSiteKey?: string
 }
 
 // Why: 開く側とモーダルを同じ island に置き、Jotai の共有状態を維持する。
-export const Portfolio = ({ pathname, content, postId, formId = '' }: portfolioPropsType) => {
+export const Portfolio = ({
+  pathname,
+  content,
+  postId,
+  formId = '',
+  turnstileSiteKey,
+}: portfolioPropsType) => {
   let page: React.ReactNode
   if (postId) {
     const post = content.posts.find((item) => item.id_string === postId)
@@ -27,9 +34,15 @@ export const Portfolio = ({ pathname, content, postId, formId = '' }: portfolioP
   } else if (pathname === '/about') {
     page = <AboutContent socialLinks={content.socialLinks} fallbackData={content.about} />
   } else if (pathname === '/contact') {
-    page = <ContactContent fallbackData={content.contact} formId={formId} />
+    page = (
+      <ContactContent
+        fallbackData={content.contact}
+        formId={formId}
+        turnstileSiteKey={turnstileSiteKey}
+      />
+    )
   } else if (pathname === '/privacy_policy') {
-    page = <PrivacyPolicy />
+    page = <PrivacyPolicy cloudflareContact={Boolean(turnstileSiteKey)} />
   } else {
     page = (
       <Posts
