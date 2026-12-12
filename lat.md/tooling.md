@@ -126,8 +126,8 @@ GitHub Actions で以下のワークフローを実行。Node.js は [.node-vers
 - [wrangler.jsonc](../wrangler.jsonc) で末尾スラッシュなしのURLとカスタム404を維持する。
 - `pnpm exec wrangler preview` はブランチのプレビューへ配信する。`wrangler deploy` は本番向け。
 - CI `astro.yml` — 型チェック、Storybook のブラウザテスト、Playwright。
-- 同一リポジトリの PR は `real-content` ジョブで GitHub シークレットを利用して実データをビルドする。
-  認証情報はビルドステップだけに渡し、fork / Dependabot ではこのジョブを実行しない。
+- 同一リポジトリの PR は `real-content` で同じコミットの Cloudflare Preview を検証する。
+  CMS 認証情報は Workers Builds で管理する。fork / Dependabot は対象外。
 - `playwright.real.config.ts` は生成済みの実データ全ルートを PC / モバイルで確認する。
   画像読み込み・hydration・モーダル・遷移を検証し、スクリーンショットとレポートを7日保存する。
   fixture 用の Playwright 設定とは分離し、実データを fixture で上書きしない。
@@ -136,7 +136,7 @@ GitHub Actions で以下のワークフローを実行。Node.js は [.node-vers
 - fixture の About に実績データを含め、SSR / hydration の不整合も E2E で検証する。
 - 投稿の Storybook には Picsum のサンプル写真を同梱する。元画像の ID と寸法を
   `.storybook/images/{id}-{幅}x{高さ}.jpg` に残し、撮影時は Storybook から配信する。
-- Cloudflare アカウントは PR の CI / VRT には不要。Workers への配信時に必要。
+- 実データの E2E は Cloudflare Preview と GitHub Deployment の記録を利用する。
 
 Cloudflare Workers Static Assets のコマンドは
 `pnpm build`、出力は `dist`。本番切り替え・認証・画像配信の詳細は

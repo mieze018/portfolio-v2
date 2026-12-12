@@ -16,7 +16,12 @@ jobs:
 
   real-content:
     needs: get-playwright-version
-    # Why: シークレットを使う検証は同一リポジトリの PR に限り、fork や Dependabot では実行しない。
+    permissions:
+      contents: read
+      deployments: read
+    concurrency:
+      group: real-content-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     # Why: Playwright 1.59 は Ubuntu 26.04 未対応のため、対応済みのOSへ固定する。
     runs-on: ubuntu-24.04
@@ -32,18 +37,60 @@ jobs:
           node-version-file: ".node-version"
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Build real CMS content
-        env:
-          TUMBLR_API_KEY: ${{ secrets.TUMBLR_API_KEY || secrets.NEXT_PUBLIC_api_Key }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN || secrets.NEXT_PUBLIC_NOTION_TOKEN }}
-        run: |
-          if [ -z "$TUMBLR_API_KEY" ] || [ -z "$NOTION_TOKEN" ]; then
-            echo '::error::Tumblr or Notion build secret is not configured for this repository.'
-            exit 1
-          fi
-          pnpm build
+      - name: Wait for the Cloudflare preview of this PR commit
+        uses: actions/github-script@v9
+        timeout-minutes: 11
+        with:
+          script: |
+            const sha = context.payload.pull_request.head.sha
+            const repo = context.repo
+            for (let attempt = 0; attempt < 60; attempt++) {
+              const { data } = await github.rest.repos.listDeployments({
+                ...repo, sha, environment: 'Preview', per_page: 100,
+              })
+              const deployment = data.find(item => item.payload?.cloudflare_check_run_id)
+              if (deployment) {
+                const { data: [status] } = await github.rest.repos.listDeploymentStatuses({
+                  ...repo, deployment_id: deployment.id, per_page: 1,
+                })
+                if (['failure', 'error'].includes(status?.state)) {
+                  throw new Error('Cloudflare build failed: ' + status.log_url)
+                }
+                if (status?.state === 'success') {
+                  const url = new URL(status.environment_url)
+                  if (!/^https:\/\/[a-z0-9-]+-portfolio-v2\.morning-flower-d5d0\.workers\.dev$/.test(url.origin)) {
+                    throw new Error('Unexpected preview origin')
+                  }
+                  const manifest = url.origin + '/preview-routes.json'
+                  const response = await fetch(manifest, { redirect: 'error', cache: 'no-store' })
+                  if (response.ok) {
+                    const { commit, posts } = await response.json()
+                    if (commit === sha) {
+                      if (!Array.isArray(posts) || !posts.length || !posts.every(id => /^\d+$/.test(id))) {
+                        throw new Error('Invalid preview post list')
+                      }
+                      core.exportVariable('PREVIEW_URL', url.origin)
+                      core.exportVariable('PREVIEW_POST_IDS', JSON.stringify(posts))
+                      return
+                    }
+                  }
+                }
+              }
+              await new Promise(resolve => setTimeout(resolve, 10000))
+            }
+            throw new Error('No matching Cloudflare preview for ' + sha)
       - name: Check real content in desktop and mobile browsers
         run: pnpm exec playwright test --config playwright.real.config.ts
+      - name: Check the preview was not replaced during the test
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch(process.env.PREVIEW_URL + '/preview-routes.json', { cache: 'no-store' })
+          if ((await response.json()).commit !== process.env.EXPECTED_SHA) {
+            throw new Error('Preview changed during the test')
+          }
+          NODE
       - uses: actions/upload-artifact@v7
         if: always()
         with:

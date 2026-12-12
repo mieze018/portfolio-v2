@@ -89,19 +89,14 @@ CI の `astro.yml` で型チェックと上記E2Eを実行する。fixture ビ�
 
 ### PR の見た目の検証
 
-同一リポジトリの PR では `astro.yml` の `real-content` ジョブが GitHub Actions の
-シークレットで実データをビルドする。`TUMBLR_API_KEY` / `NOTION_TOKEN` を優先し、
-既存の `NEXT_PUBLIC_api_Key` / `NEXT_PUBLIC_NOTION_TOKEN` も利用できる。
-秘密の値をクラウド作業環境へ取り出したり、再入力したりする必要はない。
-fork / Dependabot の PR にはこのジョブを実行せず、シークレットはビルドステップだけに渡す。
-実データビルドもデプロイ・フォーム送信・GA送信は実行しない。
-ビルド後は `playwright.real.config.ts` で生成済みの全ルートを PC / モバイル幅で開き、
+同一リポジトリの PR（Dependabot を除く）では Cloudflare Workers Builds が実データをビルドする。
+`astro.yml` の `real-content` は GitHub Deployment の成功を待ち、`preview-routes.json` の
+コミット SHA をテスト前後に照合する。投稿一覧はこのファイルから取得する。
+`playwright.real.config.ts` で生成済みの全ルートを PC / モバイル幅で開き、
 実画像の読み込み、hydration、モーダル、ページ遷移を検証する。
 主要ページとモーダルのスクリーンショット・HTMLレポートは Actions の
 `real-content-browser-results` に7日間保存する。計測・フォーム宛ての通信はブラウザで遮断する。
-この検証は Cloudflare 上での配信確認とは別であり、Workers のプレビュー確認も必要。
 
-Cloudflare アカウントが未作成でも GitHub Actions と Chromatic による検証は実行できる。
 `chromatic.yml` は push 時に Storybook をビルド・送信し、既存のベースラインとの差分を検出する。
 `components/Portfolio.stories.tsx` は固定データの主要ページを 375px / 1280px で撮影し、
 開いた画像モーダルも固定画像で検証する。Storybook テストは `astro.yml` でも実行する。
@@ -162,8 +157,6 @@ Workerへの配信と既存サイトのカスタムドメイン/DNS切り替え�
 ビルドに渡らない。ローカルやGitHubの値も自動転送されない。
 フォームとGAを設定しないプレビューは、フォームがメールリンク、GAが計測なしとなる。
 
-GitHub Actionsの実データビルドも利用できる。ただし現在のワークフローはdistの配信処理を
-持たないため、Actionsから配信する場合はCloudflare認証と配信処理の追加が必要。
 
 プレビューURLは既定で公開される。実データビルドにはfixture専用のnoindexは付かないため、
 配信前にCloudflare Accessや検索除外の設定を確認する。
