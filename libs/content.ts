@@ -10,6 +10,7 @@ import {
 } from 'libs/notionDB'
 import { getSharedStaticProps } from 'libs/sharedStaticProps'
 import { getTumblrPosts } from 'libs/tumblr'
+import { fromTumblr } from 'libs/works'
 
 // Why: ページごとの同じ API 呼び出しを避け、1ビルド内の投稿一覧を揃える。
 let content: Promise<portfolioContentType> | undefined
@@ -52,7 +53,7 @@ const loadContent = async (): Promise<portfolioContentType> => {
   const workAcceptanceStatus = (await getPage(workAcceptanceStatusDBId)) as PageObject
 
   return {
-    posts,
+    posts: posts.map(fromTumblr),
     socialLinks,
     about: { prizes, workExperience, workExperienceGenre, events },
     contact: { workAcceptanceStatus },

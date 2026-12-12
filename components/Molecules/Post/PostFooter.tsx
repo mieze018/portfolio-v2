@@ -1,4 +1,3 @@
-import type { Tumblr } from 'libs/@type/api/tumblr'
 import { cva, tw } from 'libs/component-factory'
 
 const Wrapper = tw(
@@ -7,7 +6,7 @@ const Wrapper = tw(
 )
 
 type postFooterPropsType = {
-  postDate: Tumblr.Post['date']
+  postDate: string
   idString?: string
 }
 
@@ -17,7 +16,8 @@ export const PostFooter = ({ postDate, idString }: postFooterPropsType) => (
       {new Intl.DateTimeFormat('en-US', {
         year: 'numeric',
         month: 'long',
-      }).format(new Date(postDate.replace(' GMT', '').replace(' ', 'T')))}
+        timeZone: 'UTC',
+      }).format(new Date(postDate))}
     </span>
     {idString && (
       <a

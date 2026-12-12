@@ -1,12 +1,12 @@
-import type { Tumblr } from 'libs/@type/api/tumblr'
+import type { workPhotoType, workType } from 'libs/works'
 
-type imageTransformType = (source: Tumblr.OriginalSize, width: number) => Promise<string>
+type imageTransformType = (source: workPhotoType['original_size'], width: number) => Promise<string>
 
 // Why: React には生成済みURLだけを渡し、画像変換は Astro のビルド側で行う。
-export const optimizePostImages = async (posts: Tumblr.Post[], transform: imageTransformType) => {
-  const images = new Map<string, Promise<Tumblr.Photo['optimized']>>()
+export const optimizePostImages = async (posts: workType[], transform: imageTransformType) => {
+  const images = new Map<string, Promise<workPhotoType['optimized']>>()
 
-  const optimize = async (photo: Tumblr.Photo) => {
+  const optimize = async (photo: workPhotoType) => {
     const source = photo.original_size
     // Why: GIF のアニメーションや SVG、オフラインfixtureを変換しない。
     if (
@@ -41,7 +41,7 @@ export const optimizePostImages = async (posts: Tumblr.Post[], transform: imageT
   return Promise.all(
     posts.map(async (post) => ({
       ...post,
-      photos: post.photos ? await Promise.all(post.photos.map(optimize)) : post.photos,
+      photos: await Promise.all(post.photos.map(optimize)),
     }))
   )
 }

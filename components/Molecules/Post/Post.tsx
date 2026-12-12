@@ -1,8 +1,7 @@
 import { Photos } from 'components/Molecules/Post/Photos'
 import { PostFooter } from 'components/Molecules/Post/PostFooter'
-
-import type { Tumblr } from 'libs/@type/api/tumblr'
 import { cva, tw } from 'libs/component-factory'
+import type { workType } from 'libs/works'
 
 // articleは直接cvaで定義
 const articleVariants = cva(
@@ -24,34 +23,28 @@ const photoWrapperVariants = cva('mx-auto', {
   },
 })
 
-export const Post = ({ post }: { post: Tumblr.Post }) => {
-  // TODO:投稿ごとにタグでレイアウト指定できるようにするといいかも
-  /** 画像が2枚以上(photoset)で4枚以上なら横に並べる*/
-  const isColumn = !!post.photoset_layout && post.photos.length >= 4
-  /** 画像が2枚以上(photoset)で4枚未満なら縦に並べる*/
-  const isRow = !!post.photoset_layout && !isColumn
-  const isShowOnlyLastPhoto = post.tags.includes('s-o-l-p')
+export const Post = ({ post }: { post: workType }) => {
+  const isColumn = post.layout === 'column'
   return (
     <article className={articleVariants()}>
       <div
         className={photoWrapperVariants({
-          layout: isColumn ? 'column' : isRow ? 'row' : 'default',
+          layout: post.layout,
         })}
       >
-        <Photos
-          photos={post.photos}
-          isShowOnlyLastPhoto={isShowOnlyLastPhoto}
-          isColumn={isColumn}
-        />
+        <Photos photos={post.photos} isColumn={isColumn} />
       </div>
 
-      <PostCaption
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: Tumblr API から返却される HTML を表示するため意図的に使用。外部入力ではなく API レスポンスに限定
-        dangerouslySetInnerHTML={{
-          __html: post.caption,
-        }}
-      />
-      <PostFooter postDate={post.date} idString={post.id_string} />
+      {post.title && <h2>{post.title}</h2>}
+      {post.caption && (
+        <PostCaption
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Tumblr のキャプションとリポジトリの MDX からビルドした HTML のみ表示する。
+          dangerouslySetInnerHTML={{
+            __html: post.caption,
+          }}
+        />
+      )}
+      <PostFooter postDate={post.date} idString={post.id} />
     </article>
   )
 }

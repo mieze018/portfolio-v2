@@ -39,13 +39,18 @@ getStaticPaths で既存URLと投稿詳細を生成する。追加投稿はコ�
 認証情報を読む [[libs/notion.ts]] / [[libs/tumblr.ts]] は React から import しない。
 表示用のプロパティ取得は純粋関数 [[libs/notionProperties.ts]] へ分離する。
 
+作品は [[libs/works.ts]] で Tumblr と MDX のデータを共通化する。
+新しい作品は `src/content/works/<slug>.mdx` に置く。英小文字で始まる英小文字・数字・ハイフンの ID を使い、数字のみの Tumblr URL を維持する。
+[[src/content.config.ts]] のスキーマで画像と配置を検証し、下書きを一覧と詳細から除外する。
+MDX 本文は詳細だけで静的 HTML に変換し、ページ遷移でも更新されるよう React の props に含める。
+
 [[components/Portfolio.tsx]] は共有 Jotai Provider を持つ React island。
 Astro ClientRouter が island を永続化し、遷移先の props を更新する。
 画像モーダル・React の遷移アニメーション・ナビゲーションを同じ状態で扱う。
 拡大する画像には選択元のパスも保存し、履歴を進めた際はそのページが描画されてからモーダルを開く。
 リンクは標準の a 要素。[[libs/optimizePostImages.ts]] が画像の表示サイズを決め、
 Astro の getImage でビルド時にWebPを生成し、ReactにはURLだけ渡す。
-一覧・詳細の img は静的配信の srcset、拡大モーダルは Tumblr の元画像を使う。
+Tumblr の一覧・詳細は静的配信の srcset を使い、拡大モーダルと MDX の画像は指定された元画像を使う。
 GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes を使う。
 コンテンツの DOM 参照は [[libs/hooks/useContentsWrapperRef.ts]] の callback ref で更新する。
 通常のリンク遷移では、Astro の DOM 交換中も退出元のスクロール位置を保つ。

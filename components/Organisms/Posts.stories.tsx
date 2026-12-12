@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { Tumblr } from 'libs/@type/api/tumblr'
+import { fromTumblr } from 'libs/works'
 import { expect, waitFor } from 'storybook/test'
 import { Posts } from './Posts'
 
@@ -80,7 +81,7 @@ const mockPosts: Tumblr.Post[] = [
 
 export const Default: Story = {
   args: {
-    posts: mockPosts,
+    posts: mockPosts.map(fromTumblr),
     tag: 'personal work',
   },
 }
@@ -113,14 +114,14 @@ export const DefaultScrolled: Story = {
 
 export const ClientWork: Story = {
   args: {
-    posts: mockPosts,
+    posts: mockPosts.map(fromTumblr),
     tag: 'commissioned work',
   },
 }
 
 export const EmptyResults: Story = {
   args: {
-    posts: mockPosts,
+    posts: mockPosts.map(fromTumblr),
     tag: 'nonexistent',
   },
 }

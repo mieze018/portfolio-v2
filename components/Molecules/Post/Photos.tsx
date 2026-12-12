@@ -1,24 +1,11 @@
 import { Photo } from 'components/Molecules/Post/Photo'
 
-import type { Tumblr } from 'libs/@type/api/tumblr'
+import type { workPhotoType } from 'libs/works'
 
-export const Photos = ({
-  photos,
-  isShowOnlyLastPhoto,
-  isColumn,
-}: {
-  photos: Tumblr.Photo[]
-  isShowOnlyLastPhoto: boolean
-  isColumn: boolean
-}) => {
-  return (
-    <>
-      {photos.map((photo, i) => {
-        const isLastPhoto = i === photos.length - 1
-        //最後の画像だけ表示するタグがついている場合、最後の画像でなければスキップ
-        if (isShowOnlyLastPhoto && !isLastPhoto) return null
-        return <Photo key={photo.original_size.url} photo={photo} isColumn={isColumn} />
-      })}
-    </>
-  )
-}
+export const Photos = ({ photos, isColumn }: { photos: workPhotoType[]; isColumn: boolean }) => (
+  <>
+    {photos.map((photo) => (
+      <Photo key={photo.original_size.url} photo={photo} isColumn={isColumn} />
+    ))}
+  </>
+)

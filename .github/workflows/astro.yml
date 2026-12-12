@@ -71,7 +71,7 @@ jobs:
                   if (response.ok) {
                     const { commit, posts } = await response.json()
                     if (commit === sha) {
-                      if (!Array.isArray(posts) || !posts.length || !posts.every(id => /^\d+$/.test(id))) {
+                      if (!Array.isArray(posts) || !posts.length || !posts.every(id => typeof id === 'string' && /^(?:\d+|[a-z][a-z0-9-]*)$/.test(id))) {
                         throw new Error('Invalid preview post list')
                       }
                       core.exportVariable('PREVIEW_URL', url.origin)

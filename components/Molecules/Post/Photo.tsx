@@ -1,7 +1,7 @@
-import type { Tumblr } from 'libs/@type/api/tumblr'
 import { cva } from 'libs/component-factory'
 import { useModalControl } from 'libs/hooks/useModalControl'
 import { cn } from 'libs/tw-clsx-util'
+import type { workPhotoType } from 'libs/works'
 
 /** 画像に直接スタイル指定せずラッパーにflex-itemのCSSをかける */
 const flexClasses = cva('w-full', {
@@ -29,7 +29,7 @@ const imageVariants = cva('mx-auto cursor-pointer', {
   },
 })
 
-export const Photo = ({ photo, isColumn }: { photo: Tumblr.Photo; isColumn: boolean }) => {
+export const Photo = ({ photo, isColumn }: { photo: workPhotoType; isColumn: boolean }) => {
   const { open } = useModalControl()
 
   const handleOpenPhoto = () => {

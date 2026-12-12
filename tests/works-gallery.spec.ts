@@ -11,8 +11,8 @@ test('投稿の絞り込みと詳細へのリンクが動作する', async ({ pa
   await expect(page.locator('article')).toBeVisible()
   await page.getByTestId('nav-link-/client_works').first().click()
   await expect(page).toHaveURL(/\/client_works$/)
-  await expect(page.locator('article')).toHaveCount(1)
-  await expect(page.locator('article')).toContainText('commissioned work')
+  await expect(page.locator('article')).toHaveCount(2)
+  await expect(page.locator('article').first()).toContainText('commissioned work')
   await expect(page.getByTestId('nav-link-/client_works').first()).toHaveAttribute(
     'aria-current',
     'page'
@@ -93,4 +93,16 @@ test('ブラウザの「進む」で同じ作品の拡大表示が復元され�
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(page).not.toHaveURL(/#closeup$/)
+})
+
+test('MDX の作品を一覧から開き、詳細だけで本文を表示する', async ({ page }) => {
+  await page.goto('/client_works')
+  const work = page.locator('article').filter({ hasText: 'MDX gallery' })
+  await expect(work.getByRole('img')).toHaveCount(2)
+  await expect(page.getByText('作品ごとの補足')).toHaveCount(0)
+  await work.getByRole('link', { name: 'この投稿のパーマネントリンク' }).click()
+  await expect(page).toHaveURL(/\/posts\/sample-work$/)
+  await expect(page.getByText('作品ごとの補足')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('作品ごとの補足')).toBeVisible()
 })

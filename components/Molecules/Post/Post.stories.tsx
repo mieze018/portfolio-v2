@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { Tumblr } from 'libs/@type/api/tumblr'
+import { fromTumblr } from 'libs/works'
 import { Post } from './Post'
 
 const meta: Meta<typeof Post> = {
@@ -128,31 +129,31 @@ const mockPostWithShowOnlyLast: Tumblr.Post = {
 }
 
 export const Default: Story = {
-  args: { post: mockPost },
+  args: { post: fromTumblr(mockPost) },
 }
 
 export const MultiplePhotosRow: Story = {
   args: {
-    post: mockPostMultiplePhotos,
+    post: fromTumblr(mockPostMultiplePhotos),
   },
 }
 
 export const MultiplePhotosColumn: Story = {
   args: {
-    post: mockPostColumn,
+    post: fromTumblr(mockPostColumn),
   },
 }
 
 export const ShowOnlyLastPhoto: Story = {
   args: {
-    post: mockPostWithShowOnlyLast,
+    post: fromTumblr(mockPostWithShowOnlyLast),
   },
 }
 
 export const LongCaption: Story = {
   args: {
     post: {
-      ...mockPost,
+      ...fromTumblr(mockPost),
       caption:
         '<p>これは非常に長いキャプションの例です。</p><p>複数の段落があり、<strong>太字</strong>や<em>斜体</em>、<a href="#">リンク</a>なども含まれています。</p><p>HTMLタグが正しく表示されることを確認するためのテストです。</p><p>更に長い文章を追加して、レイアウトがどのように変化するかを確認します。</p>',
     },
