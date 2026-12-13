@@ -33,8 +33,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 const { content } = Astro.props as { content: portfolioContentType }
 const pathname = Astro.params.path ? `/${Astro.params.path}` : '/'
 const postId = pathname.startsWith('/posts/') ? pathname.split('/')[2] : undefined
-const entry = postId && !/^\d+$/.test(postId) ? await getEntry('works', postId) : undefined
-const Body = entry ? (await render(entry)).Content : undefined
 const preview = import.meta.env.MODE === 'fixtures'
 // Why: 各ページの hydration データへ不要な全投稿・他ページの情報を複製しない。
 const pageContent = {
@@ -53,5 +51,12 @@ const pageContent = {
 const turnstileSiteKey = preview ? undefined : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 ---
 <Document pathname={pathname} preview={preview}>
-  <PortfolioIsland pathname={pathname} content={pageContent} postId={postId} turnstileSiteKey={turnstileSiteKey}>{Body && <Body />}</PortfolioIsland>
+  <PortfolioIsland pathname={pathname} content={pageContent} postId={postId} turnstileSiteKey={turnstileSiteKey}>
+    {async (id: string) => {
+      const entry = await getEntry('works', id)
+      if (!entry) throw new Error(`Missing MDX work: ${id}`)
+      const { Content } = await render(entry)
+      return <Content />
+    }}
+  </PortfolioIsland>
 </Document>

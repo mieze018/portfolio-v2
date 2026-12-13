@@ -42,7 +42,7 @@ getStaticPaths で既存URLと投稿詳細を生成する。追加投稿はコ�
 作品は [[libs/works.ts]] で Tumblr と MDX のデータを共通化する。
 新しい作品は `src/content/works/<slug>.mdx` に置く。英小文字で始まる英小文字・数字・ハイフンの ID を使い、数字のみの Tumblr URL を維持する。
 [[src/content.config.ts]] のスキーマで画像と配置を検証し、下書きを一覧と詳細から除外する。
-MDX 本文は詳細だけで静的 HTML に変換し、ページ遷移でも更新されるよう React の props に含める。
+MDX 本文は一覧と詳細の両方でキャプションとして表示し、ページ遷移でも更新されるよう React の props に含める。
 
 [[components/Portfolio.tsx]] は共有 Jotai Provider を持つ React island。
 Astro ClientRouter が island を永続化し、遷移先の props を更新する。
