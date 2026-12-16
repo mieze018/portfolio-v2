@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import tailwind from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
@@ -8,7 +9,7 @@ export default defineConfig({
   output: 'static',
   server: { port: 3000 },
   trailingSlash: 'never',
-  integrations: [react()],
+  integrations: [mdx(), react()],
   image: {
     remotePatterns: [{ protocol: 'https', hostname: '*.media.tumblr.com' }],
   },

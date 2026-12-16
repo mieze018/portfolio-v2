@@ -11,7 +11,7 @@ import { tags } from 'libs/tags'
 
 import { PathContext } from 'libs/usePathname'
 
-type portfolioPropsType = {
+export type portfolioPropsType = {
   pathname: string
   content: portfolioContentType
   postId?: string
@@ -22,7 +22,7 @@ type portfolioPropsType = {
 export const Portfolio = ({ pathname, content, postId, turnstileSiteKey }: portfolioPropsType) => {
   let page: React.ReactNode
   if (postId) {
-    const post = content.posts.find((item) => item.id_string === postId)
+    const post = content.posts.find((item) => item.id === postId)
     page = post ? <Post post={post} /> : null
   } else if (pathname === '/about') {
     page = <AboutContent socialLinks={content.socialLinks} fallbackData={content.about} />

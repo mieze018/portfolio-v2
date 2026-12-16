@@ -58,13 +58,6 @@ export const ColumnLayout: Story = {
   },
 }
 
-export const ShowOnlyLastPhoto: Story = {
-  args: {
-    photos: mockPhotos,
-    isShowOnlyLastPhoto: true,
-  },
-}
-
 export const SinglePhoto: Story = {
   args: {
     photos: [mockPhotos[0]],

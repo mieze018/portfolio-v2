@@ -1,13 +1,13 @@
-import type { Tumblr } from 'libs/@type/api/tumblr'
 import { optimizePostImages } from 'libs/optimizePostImages'
+import type { workPhotoType, workType } from 'libs/works'
 import { describe, expect, it, vi } from 'vitest'
 
-const photo = (width = 1200, url = 'https://64.media.tumblr.com/art.jpg'): Tumblr.Photo => ({
+const photo = (width = 1200, url = 'https://64.media.tumblr.com/art.jpg'): workPhotoType => ({
   caption: 'Artwork',
   original_size: { url, width, height: width / 2 },
   alt_sizes: [],
 })
-const posts = (...photos: Tumblr.Photo[]) => [{ photos }] as Tumblr.Post[]
+const posts = (...photos: workPhotoType[]) => [{ photos }] as workType[]
 
 describe('optimized post images', () => {
   it('generates responsive URLs without changing the full-resolution modal source', async () => {

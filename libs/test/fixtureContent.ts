@@ -2,6 +2,7 @@ import type { PageObject } from 'libs/@type/api/notion'
 import type { Tumblr } from 'libs/@type/api/tumblr'
 import type { portfolioContentType } from 'libs/contentTypes'
 import { tags } from 'libs/tags'
+import { fromTumblr } from 'libs/works'
 
 const post = (id: string, tag: string, caption: string): Tumblr.Post =>
   ({
@@ -25,7 +26,7 @@ export const fixtureContent: portfolioContentType = {
   posts: [
     post('10001', tags.personalWork, 'Migration preview — personal work'),
     post('10002', tags.commissionedWork, 'Migration preview — commissioned work'),
-  ],
+  ].map(fromTumblr),
   socialLinks: [{ text: 'Tumblr', url: 'https://mieze018.tumblr.com' }],
   about: {
     prizes: [],

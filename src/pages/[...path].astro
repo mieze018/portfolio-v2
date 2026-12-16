@@ -1,11 +1,13 @@
 ---
 import { getImage } from 'astro:assets'
+import { getCollection, getEntry, render } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
-import { Portfolio } from '../../components/Portfolio'
 import { getContent } from '../../libs/content'
 import type { portfolioContentType } from '../../libs/contentTypes'
 import { optimizePostImages } from '../../libs/optimizePostImages'
+import { mergeWorks } from '../../libs/works'
 import Document from '../layouts/Document.astro'
+import PortfolioIsland from '../layouts/PortfolioIsland.astro'
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const source = await getContent()
@@ -19,11 +21,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
     })
     return result.src
   })
-  const content = { ...source, posts }
+  const content = { ...source, posts: mergeWorks(posts, await getCollection('works')) }
   const paths = ['', 'works', 'client_works', 'about', 'contact', 'privacy_policy']
   const routes = paths.map((path) => ({ params: { path: path || undefined }, props: { content } }))
   for (const post of content.posts) {
-    routes.push({ params: { path: `posts/${post.id_string}` }, props: { content } })
+    routes.push({ params: { path: `posts/${post.id}` }, props: { content } })
   }
   return routes
 }
@@ -36,7 +38,7 @@ const preview = import.meta.env.MODE === 'fixtures'
 const pageContent = {
   socialLinks: content.socialLinks,
   posts: postId
-    ? content.posts.filter((post) => post.id_string === postId)
+    ? content.posts.filter((post) => post.id === postId)
     : ['/', '/works', '/client_works'].includes(pathname)
       ? content.posts
       : [],
@@ -49,5 +51,12 @@ const pageContent = {
 const turnstileSiteKey = preview ? undefined : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 ---
 <Document pathname={pathname} preview={preview}>
-  <Portfolio pathname={pathname} content={pageContent} postId={postId} turnstileSiteKey={turnstileSiteKey} transition:persist="portfolio" client:load />
+  <PortfolioIsland pathname={pathname} content={pageContent} postId={postId} turnstileSiteKey={turnstileSiteKey}>
+    {async (id: string) => {
+      const entry = await getEntry('works', id)
+      if (!entry) throw new Error(`Missing MDX work: ${id}`)
+      const { Content } = await render(entry)
+      return <Content />
+    }}
+  </PortfolioIsland>
 </Document>

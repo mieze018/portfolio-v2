@@ -1,6 +1,6 @@
 import type { LocalApi } from 'libs/@type/api/local'
 import type { PageObject } from 'libs/@type/api/notion'
-import type { Tumblr } from 'libs/@type/api/tumblr'
+import type { workType } from 'libs/works'
 
 export type aboutDataType = {
   socialLinks: LocalApi.SnsLink[]
@@ -17,7 +17,7 @@ export type contactDataType = {
 }
 
 export type portfolioContentType = {
-  posts: Tumblr.Post[]
+  posts: workType[]
   socialLinks: LocalApi.SnsLink[]
   about: aboutDataType['fallbackData']
   contact: contactDataType['fallbackData']

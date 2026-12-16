@@ -1,0 +1,14 @@
+---
+import { Portfolio, type portfolioPropsType as Props } from '../../components/Portfolio'
+
+const { content, ...props } = Astro.props
+// Why: 永続化した React island は遷移時に子スロットを更新しないため、本文も props で渡す。
+const posts = await Promise.all(
+  content.posts.map(async (post) => {
+    if (/^\d+$/.test(post.id)) return post
+    const caption = await Astro.slots.render('default', [post.id])
+    return { ...post, caption }
+  })
+)
+---
+<Portfolio {...props} content={{ ...content, posts }} transition:persist="portfolio" client:load />
