@@ -8,6 +8,7 @@ const works = defineCollection({
     pattern: '*.mdx',
   }),
   schema: z.strictObject({
+    tumblrId: z.string().regex(/^\d+$/).optional(),
     title: z.string().trim().min(1),
     date: z.iso.date(),
     category: z.enum(['personal', 'commissioned']),

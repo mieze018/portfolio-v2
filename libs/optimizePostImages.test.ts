@@ -60,3 +60,16 @@ describe('optimized post images', () => {
     ).rejects.toThrow('image conversion failed')
   })
 })
+
+it('R2 の作品画像は表示用に変換し、拡大用 URL を維持する', async () => {
+  const original = photo(400, 'https://assets.mieze018.net/works/art.png')
+  const transform = vi.fn(async () => '/small.webp')
+  const [post] = await optimizePostImages(
+    posts(original, photo(400, 'https://assets.mieze018.net.example.org/works/art.png')),
+    transform
+  )
+  expect(transform).toHaveBeenCalledTimes(2)
+  expect(post.photos[0].optimized?.src).toBe('/small.webp')
+  expect(post.photos[0].original_size).toEqual(original.original_size)
+  expect(post.photos[1].optimized).toBeUndefined()
+})

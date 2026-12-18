@@ -11,7 +11,8 @@ import PortfolioIsland from '../layouts/PortfolioIsland.astro'
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const source = await getContent()
-  const posts = await optimizePostImages(source.posts, async (image, width) => {
+  const works = mergeWorks(source.posts, await getCollection('works'))
+  const posts = await optimizePostImages(works, async (image, width) => {
     const result = await getImage({
       src: image.url,
       width,
@@ -21,7 +22,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     })
     return result.src
   })
-  const content = { ...source, posts: mergeWorks(posts, await getCollection('works')) }
+  const content = { ...source, posts }
   const paths = ['', 'works', 'client_works', 'about', 'contact', 'privacy_policy']
   const routes = paths.map((path) => ({ params: { path: path || undefined }, props: { content } }))
   for (const post of content.posts) {
