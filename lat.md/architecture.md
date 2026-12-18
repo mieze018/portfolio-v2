@@ -41,7 +41,7 @@ getStaticPaths で既存URLと投稿詳細を生成する。追加投稿はコ�
 
 作品は [[libs/works.ts]] で Tumblr と MDX のデータを共通化する。
 新しい作品は `src/content/works/<slug>.mdx` に置く。英小文字で始まる英小文字・数字・ハイフンの ID を使い、数字のみの Tumblr URL を維持する。
-[[src/content.config.ts]] のスキーマで画像と配置を検証し、下書きを一覧と詳細から除外する。
+[[src/content.config.ts]] のスキーマで画像と配置を検証する。
 MDX 本文は一覧と詳細の両方でキャプションとして表示し、ページ遷移でも更新されるよう React の props に含める。
 
 [[components/Portfolio.tsx]] は共有 Jotai Provider を持つ React island。
@@ -51,7 +51,7 @@ Astro ClientRouter が island を永続化し、遷移先の props を更新す�
 リンクは標準の a 要素。[[libs/optimizePostImages.ts]] が画像の表示サイズを決め、
 Astro の getImage でビルド時にWebPを生成し、ReactにはURLだけ渡す。
 Tumblr と R2（`https://assets.mieze018.net/works/`）の一覧・詳細は生成した srcset を使い、拡大時は指定された元画像を開く。R2 には公開用の画像を置く。
-移行する作品には MDX の `tumblrId` に元投稿の数値 ID を文字列で指定する。公開時に元の URL と投稿日時を引き継ぎ、下書きの間は Tumblr の作品を表示する。
+移行する作品には MDX の `tumblrId` に元投稿の数値 ID を文字列で指定する。同じ ID の Tumblr 投稿があれば、元の URL と投稿日時を引き継いで MDX の内容を表示する。
 GIF・SVG・fixture画像は変換せず、未変換画像は従来の alt_sizes を使う。
 コンテンツの DOM 参照は [[libs/hooks/useContentsWrapperRef.ts]] の callback ref で更新する。
 通常のリンク遷移では、Astro の DOM 交換中も退出元のスクロール位置を保つ。

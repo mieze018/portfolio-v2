@@ -23,7 +23,6 @@ const works = defineCollection({
         })
       )
       .min(1),
-    draft: z.boolean().default(false),
   }),
 })
 
