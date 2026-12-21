@@ -79,7 +79,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
-    "chromatic": "^18.19.1",
+    "chromatic": "^19.0.1",
     "cspell": "latest",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
