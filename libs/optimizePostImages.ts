@@ -10,7 +10,9 @@ export const optimizePostImages = async (posts: workType[], transform: imageTran
     const source = photo.original_size
     // Why: GIF のアニメーションや SVG、オフラインfixtureを変換しない。
     if (
-      !/^https:\/\/[^/.]+\.media\.tumblr\.com\/.*\.(jpe?g|png|webp)(?:\?.*)?$/i.test(source.url)
+      !/^https:\/\/(?:[^/.]+\.media\.tumblr\.com|assets\.mieze018\.net\/works)\/.*\.(jpe?g|png|webp)(?:\?.*)?$/i.test(
+        source.url
+      )
     ) {
       return photo
     }
