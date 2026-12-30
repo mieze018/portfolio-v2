@@ -57,8 +57,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.11",
-    "@chromatic-com/storybook": "^5.6.1",
+    "@biomejs/biome": "^2.6.12",
+    "@chromatic-com/storybook": "^5.6.2",
     "@dreamsicle.io/stylelint-config-tailwindcss": "^1.3.2",
     "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^11.1.0",
@@ -93,7 +93,7 @@
     "stylelint-config-standard": "^41.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   },
