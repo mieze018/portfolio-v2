@@ -9,7 +9,7 @@ const works = defineCollection({
   }),
   schema: z.strictObject({
     tumblrId: z.string().regex(/^\d+$/).optional(),
-    title: z.string().trim().min(1),
+    title: z.string().trim().min(1).optional(),
     date: z.iso.date(),
     category: z.enum(['personal', 'commissioned']),
     layoutType: z.enum(['stack', 'gallery']).default('stack'),
