@@ -8,7 +8,8 @@ const works = defineCollection({
     pattern: '*.mdx',
   }),
   schema: z.strictObject({
-    title: z.string().trim().min(1),
+    tumblrId: z.string().regex(/^\d+$/).optional(),
+    title: z.string().trim().min(1).optional(),
     date: z.iso.date(),
     category: z.enum(['personal', 'commissioned']),
     layoutType: z.enum(['stack', 'gallery']).default('stack'),
@@ -22,7 +23,6 @@ const works = defineCollection({
         })
       )
       .min(1),
-    draft: z.boolean().default(false),
   }),
 })
 

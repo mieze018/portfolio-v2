@@ -11,7 +11,10 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [mdx(), react()],
   image: {
-    remotePatterns: [{ protocol: 'https', hostname: '*.media.tumblr.com' }],
+    remotePatterns: [
+      { protocol: 'https', hostname: '*.media.tumblr.com' },
+      { protocol: 'https', hostname: 'assets.mieze018.net', pathname: '/works/**' },
+    ],
   },
   vite: {
     plugins: [tailwind()],
