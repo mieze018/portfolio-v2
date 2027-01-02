@@ -76,7 +76,12 @@ export const useCloudflareContact = (siteKey: string) => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: form.get('email'), message: form.get('message'), token }),
+        body: JSON.stringify({
+          name: form.get('name'),
+          email: form.get('email'),
+          message: form.get('message'),
+          token,
+        }),
       })
       if (!response.ok) throw new Error('Send failed')
       setState((previous) => ({ ...previous, succeeded: true }))

@@ -16,6 +16,7 @@ export type formFieldType = {
   label: string
   type: string
   name: string
+  pattern?: string
   placeholder?: string
   required: boolean
   checked?: boolean
@@ -57,16 +58,53 @@ export const ContactForm = ({
     )
   return (
     <Form onSubmit={handleSubmit}>
-      {formFields.map(({ label, type, name, placeholder, required, checked, onChange }) => {
-        if (type === 'textarea')
+      {formFields.map(
+        ({ label, type, name, pattern, placeholder, required, checked, onChange }) => {
+          if (type === 'textarea')
+            return (
+              <div key={name}>
+                <Label htmlFor={name}>
+                  <LabelText>{label}</LabelText>
+                  {required && <RequiredMark />}
+                </Label>
+                <Textarea
+                  id={name}
+                  name={name}
+                  placeholder={placeholder}
+                  required={required}
+                  onChange={onChange}
+                />
+              </div>
+            )
+          if (type === 'checkbox')
+            return (
+              <div key={name}>
+                <Label htmlFor={name}>
+                  <input
+                    id={name}
+                    name={name}
+                    type={type}
+                    placeholder={placeholder}
+                    required={required}
+                    className="w-4 h-4 p-2 border rounded-md border-Azure"
+                    onChange={onChange}
+                    checked={checked}
+                  />
+                  <LabelText>{label}</LabelText>
+                  {required && <RequiredMark />}
+                </Label>
+              </div>
+            )
           return (
             <div key={name}>
               <Label htmlFor={name}>
-                <LabelText>{label}</LabelText>
+                {label}
                 {required && <RequiredMark />}
               </Label>
-              <Textarea
+              <TextInput
+                pattern={pattern}
                 id={name}
+                type={type}
                 name={name}
                 placeholder={placeholder}
                 required={required}
@@ -74,42 +112,8 @@ export const ContactForm = ({
               />
             </div>
           )
-        if (type === 'checkbox')
-          return (
-            <div key={name}>
-              <Label htmlFor={name}>
-                <input
-                  id={name}
-                  name={name}
-                  type={type}
-                  placeholder={placeholder}
-                  required={required}
-                  className="w-4 h-4 p-2 border rounded-md border-Azure"
-                  onChange={onChange}
-                  checked={checked}
-                />
-                <LabelText>{label}</LabelText>
-                {required && <RequiredMark />}
-              </Label>
-            </div>
-          )
-        return (
-          <div key={name}>
-            <Label htmlFor={name}>
-              {label}
-              {required && <RequiredMark />}
-            </Label>
-            <TextInput
-              id={name}
-              type={type}
-              name={name}
-              placeholder={placeholder}
-              required={required}
-              onChange={onChange}
-            />
-          </div>
-        )
-      })}
+        }
+      )}
       {verification}
       {error && <p role="alert">{error}</p>}
       <PrimaryButton type="submit" disabled={state.submitting}>
