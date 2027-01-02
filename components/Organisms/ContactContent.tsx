@@ -42,6 +42,7 @@ const ActiveContactContent = ({
   const { tb } = useTranslation('common')
   const { state, error, handleSubmit, container } = useCloudflareContact(turnstileSiteKey)
   const formFields = [
+    { label: 'Name', type: 'text', name: 'name', required: false },
     { label: 'Email', type: 'email', name: 'email', required: true },
     { label: tb('messageLabel').en, type: 'textarea', name: 'message', required: true },
   ]

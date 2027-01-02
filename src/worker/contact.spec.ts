@@ -30,7 +30,11 @@ const submit = (origin = 'https://example.com', fields = {}) =>
     }),
   })
 
-it('sends verified messages only to the configured recipient', async () => {
+it.each([
+  [{ name: ' 山田 太郎 ' }, '山田 太郎'],
+  [{ name: '  ' }, '未入力'],
+  [{}, '未入力'],
+] as const)('sends verified messages with contact details for %j', async (fields, displayName) => {
   const { send, env } = setup()
   vi.stubGlobal(
     'fetch',
@@ -42,15 +46,15 @@ it('sends verified messages only to the configured recipient', async () => {
       })
     )
   )
-  expect((await worker.fetch(submit(undefined, { to: 'different@example.com' }), env)).status).toBe(
-    204
-  )
+  expect(
+    (await worker.fetch(submit(undefined, { ...fields, to: 'different@example.com' }), env)).status
+  ).toBe(204)
   expect(send).toHaveBeenCalledWith({
     from: 'contact@example.com',
     to: 'owner@example.com',
     replyTo: 'visitor@example.com',
     subject: 'mieze illustration お問い合わせ',
-    text: 'Hello',
+    text: `お名前：${displayName}\n返信先メールアドレス：visitor@example.com\n\nお問い合わせ内容\nHello`,
   })
 })
 
@@ -76,6 +80,8 @@ it('rejects cross-origin requests and invalid input before verification', async 
   vi.stubGlobal('fetch', verify)
   expect((await worker.fetch(submit('https://different.example.com'), env)).status).toBe(403)
   expect((await worker.fetch(submit(undefined, { message: '' }), env)).status).toBe(400)
+  expect((await worker.fetch(submit(undefined, { name: 'A\nB' }), env)).status).toBe(400)
+  expect((await worker.fetch(submit(undefined, { name: 42 }), env)).status).toBe(400)
   expect(verify).not.toHaveBeenCalled()
   expect(send).not.toHaveBeenCalled()
 })
