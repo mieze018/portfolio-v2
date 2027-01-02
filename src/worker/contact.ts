@@ -51,9 +51,10 @@ export default {
         return new Response(null, { status: 400 })
       }
       if (!fields || typeof fields !== 'object') return new Response(null, { status: 400 })
-      const { name = '', email, message, token } = fields as Record<string, unknown>
+      const { name, email, message, token } = fields as Record<string, unknown>
       if (
         typeof name !== 'string' ||
+        !name.trim() ||
         /[\r\n\u2028\u2029]/.test(name) ||
         typeof email !== 'string' ||
         email.length > 254 ||
@@ -89,7 +90,7 @@ export default {
         to: CONTACT_TO,
         replyTo: email,
         subject: 'mieze illustration お問い合わせ',
-        text: `お名前：${name.trim() || '未入力'}\n返信先メールアドレス：${email}\n\nお問い合わせ内容\n${message.trim()}`,
+        text: `お名前：${name.trim()}\n返信先メールアドレス：${email}\n\nお問い合わせ内容\n${message.trim()}`,
       })
       return new Response(null, { status: 204 })
     } catch {
